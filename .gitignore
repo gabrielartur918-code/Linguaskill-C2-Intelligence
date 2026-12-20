@@ -1,0 +1,21 @@
+﻿.env
+.env.*
+!.env.example
+
+Database/*
+!Database/init_db.py
+
+Research Vault/
+
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+*.log
+*.pyc
+__pycache__/
+
+*backup*
+*before_integration*
+
+Automation/proposals/
