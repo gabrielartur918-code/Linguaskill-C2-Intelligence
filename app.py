@@ -34,7 +34,7 @@ class Handler(SimpleHTTPRequestHandler):
                         ).fetchone()[0]
 
                         knowledge = conn.execute(
-                            "SELECT COUNT(*) FROM knowledge"
+                            "SELECT COUNT(*) FROM knowledge WHERE status='active'"
                         ).fetchone()[0]
 
                         return self.send_json({
@@ -48,10 +48,26 @@ class Handler(SimpleHTTPRequestHandler):
                         ).fetchall()
                         return self.send_json([dict(row) for row in rows])
 
+                    if path == "/api/methods":
+                        rows = conn.execute("""
+                            SELECT id, slug, title, category, objective,
+                                   procedure, frequency, materials,
+                                   evidence_summary, source_refs, priority
+                            FROM methods
+                            WHERE status = 'active'
+                            ORDER BY priority DESC, id
+                        """).fetchall()
+                        return self.send_json([dict(row) for row in rows])
+
                     if path == "/api/knowledge":
-                        rows = conn.execute(
-                            "SELECT * FROM knowledge ORDER BY id DESC"
-                        ).fetchall()
+                        rows = conn.execute("""
+                            SELECT id, title, category, summary,
+                                   practical_application, evidence,
+                                   limitations, priority, source_id
+                            FROM knowledge
+                            WHERE status = 'active'
+                            ORDER BY priority DESC, id
+                        """).fetchall()
                         return self.send_json([dict(row) for row in rows])
 
                 return self.send_json({"error": "Endpoint not found"}, 404)

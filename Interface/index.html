@@ -159,6 +159,20 @@ main{flex:1;min-width:0;padding:30px 4.5%;max-width:1500px;margin:auto;width:100
   .topbar{align-items:flex-start;flex-direction:column}
   .footer{gap:10px;flex-direction:column}
 }
+
+.knowledge-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+.knowledge-card{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:4px}
+.knowledge-meta{font:10px 'DM Mono',monospace;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.knowledge-card h3{font:18px 'Archivo Black',sans-serif;margin:0 0 12px;color:var(--cream)}
+.knowledge-card p{font-size:12px;line-height:1.75;color:var(--muted);margin:8px 0}
+.knowledge-card .knowledge-label{font:10px 'DM Mono',monospace;color:var(--orange);letter-spacing:1px;margin-top:18px;text-transform:uppercase}
+.knowledge-card .knowledge-application{color:var(--cream)}
+@media(min-width:850px){.knowledge-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.method-card .method-steps{padding-left:20px;margin:12px 0;color:var(--cream)}
+.method-card .method-steps li{font-size:12px;line-height:1.8;margin:5px 0}
+.method-card .method-sources a{display:block;color:var(--orange);font-size:11px;overflow-wrap:anywhere;margin:6px 0}
 </style>
 </head>
 <body>
@@ -171,6 +185,7 @@ main{flex:1;min-width:0;padding:30px 4.5%;max-width:1500px;margin:auto;width:100
     <button data-view="english"><span class="symbol">◈</span>English Skills</button>
     <button data-view="essence"><span class="symbol">✦</span>The Essence</button>
     <button data-view="practical"><span class="symbol">↗</span>Practical Intelligence</button>
+    <button data-view="methods"><span class="symbol">?</span>Method Vault</button>
     <button data-view="research"><span class="symbol">⌕</span>Research Vault</button>
   </nav>
   <div class="nav-label">SYSTEM</div>
@@ -252,12 +267,23 @@ main{flex:1;min-width:0;padding:30px 4.5%;max-width:1500px;margin:auto;width:100
 
   <section class="view" id="essence">
     <div class="section-head"><div><span class="eyebrow">THE KNOWLEDGE FILTER</span><h2 style="margin-top:12px">THE ESSENCE</h2><p>The highest-value knowledge. Nothing unnecessary.</p></div></div>
-    <div class="empty"><strong>THE BEST OF THE BEST.</strong>No methods have been approved yet.<br>Only carefully researched, compared and selected knowledge belongs here.</div>
+    <div id="essence-list" class="knowledge-list"><div class="empty">Loading selected knowledge...</div></div>
   </section>
 
   <section class="view" id="practical">
     <div class="section-head"><div><span class="eyebrow">FROM KNOWLEDGE TO ACTION</span><h2 style="margin-top:12px">PRACTICAL INTELLIGENCE</h2><p>Methods that can be applied away from the screen.</p></div></div>
-    <div class="empty"><strong>BUILT FOR REAL LIFE.</strong>This space will contain practical techniques, routines and applications — not books or copied study materials.</div>
+    <div id="practical-list" class="knowledge-list"><div class="empty">Loading practical applications...</div></div>
+  </section>
+
+  <section class="view" id="methods">
+    <div class="section-head">
+      <div><span class="eyebrow">EVIDENCE-INFORMED STUDY SYSTEM</span>
+      <h2 style="margin-top:12px">METHOD VAULT</h2>
+      <p>Selected procedures, practical schedules and evidence limitations.</p></div>
+    </div>
+    <div id="methods-list" class="knowledge-list">
+      <div class="empty">Loading selected methods...</div>
+    </div>
   </section>
 
   <section class="view" id="research">
@@ -290,6 +316,145 @@ function filterItems(value,id){
   const element=document.getElementById(id);
   element.style.opacity=value.trim()?'.55':'1';
 }
+
+
+
+async function loadMethods(){
+  const container = document.getElementById("methods-list");
+
+  function make(tag, cls, value){
+    const el = document.createElement(tag);
+    if(cls) el.className = cls;
+    if(value !== undefined) el.textContent = value;
+    return el;
+  }
+
+  try{
+    const response = await fetch("/api/methods");
+    if(!response.ok) throw new Error("HTTP " + response.status);
+    const methods = await response.json();
+    container.replaceChildren();
+
+    if(!methods.length){
+      container.appendChild(make("div","empty","No active methods."));
+      return;
+    }
+
+    methods.forEach(method => {
+      const card = make("article","knowledge-card method-card");
+      card.appendChild(make("div","knowledge-meta",
+        (method.category || "method").replace(/_/g," ") + " / priority " + method.priority));
+      card.appendChild(make("h3","",method.title));
+
+      card.appendChild(make("div","knowledge-label","Objective"));
+      card.appendChild(make("p","",method.objective));
+
+      card.appendChild(make("div","knowledge-label","Procedure"));
+      const steps = make("ol","method-steps");
+      (method.procedure || "").split(/\n/).forEach(line => {
+        const clean = line.replace(/^\s*\d+\.\s*/,"").trim();
+        if(clean) steps.appendChild(make("li","",clean));
+      });
+      card.appendChild(steps);
+
+      [["Frequency",method.frequency],["Materials",method.materials],
+       ["Evidence and limitations",method.evidence_summary]].forEach(([label,value]) => {
+        card.appendChild(make("div","knowledge-label",label));
+        card.appendChild(make("p","",value || "Not specified."));
+      });
+
+      const urls = (method.source_refs || "").split(/\n/).filter(Boolean);
+      if(urls.length){
+        card.appendChild(make("div","knowledge-label","Sources"));
+        const list = make("div","method-sources");
+        urls.forEach(url => {
+          try{
+            const parsed = new URL(url);
+            if(!["https:","http:"].includes(parsed.protocol)) return;
+            const link = make("a","",url);
+            link.href = parsed.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            list.appendChild(link);
+          }catch(e){}
+        });
+        card.appendChild(list);
+      }
+      container.appendChild(card);
+    });
+  }catch(error){
+    container.textContent = "Could not load methods. Check the local server and API.";
+    console.error(error);
+  }
+}
+
+async function loadKnowledge(){
+  const essence = document.getElementById("essence-list");
+  const practical = document.getElementById("practical-list");
+
+  function element(tag, className, value){
+    const node = document.createElement(tag);
+    if(className) node.className = className;
+    if(value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function card(item, mode){
+    const article = element("article", "knowledge-card");
+    article.appendChild(element(
+      "div", "knowledge-meta",
+      `${item.category || "knowledge"} / priority ${item.priority}`
+    ));
+    article.appendChild(element("h3", "", item.title || "Untitled"));
+
+    if(mode === "essence"){
+      article.appendChild(element("p", "", item.summary || ""));
+      article.appendChild(element("div", "knowledge-label", "Evidence"));
+      article.appendChild(element("p", "", item.evidence || "Not specified."));
+      article.appendChild(element("div", "knowledge-label", "Limitations"));
+      article.appendChild(element("p", "", item.limitations || "Not specified."));
+    }else{
+      article.appendChild(element("div", "knowledge-label", "Practical application"));
+      article.appendChild(element(
+        "p", "knowledge-application",
+        item.practical_application || "No application recorded."
+      ));
+      if(item.limitations){
+        article.appendChild(element("div", "knowledge-label", "Keep in mind"));
+        article.appendChild(element("p", "", item.limitations));
+      }
+    }
+    return article;
+  }
+
+  try{
+    const response = await fetch("/api/knowledge");
+    if(!response.ok) throw new Error(`API error: ${response.status}`);
+    const items = await response.json();
+
+    essence.replaceChildren();
+    practical.replaceChildren();
+
+    if(!items.length){
+      essence.appendChild(element("div","empty","No approved knowledge available."));
+      practical.appendChild(element("div","empty","No practical applications available."));
+      return;
+    }
+
+    items.forEach(item => {
+      essence.appendChild(card(item, "essence"));
+      practical.appendChild(card(item, "practical"));
+    });
+  }catch(error){
+    essence.textContent = "Could not load knowledge. Check whether the local server is running.";
+    practical.textContent = "Could not load practical applications. Check whether the local server is running.";
+    console.error(error);
+  }
+}
+
+loadKnowledge();
+loadMethods();
+
 </script>
 </body>
 </html>
