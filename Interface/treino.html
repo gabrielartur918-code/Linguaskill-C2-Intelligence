@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linguaskill — Treino</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--orange:#ff5a1f;--cream:#f1e8d5;--muted:#99938a;--line:#34302c}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:760px;padding:24px 17px 60px;background:var(--bg);color:var(--cream);font:15px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--orange)}
+h1{font-size:22px;margin:12px 0}
+.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px;margin-top:16px}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:var(--cream);background:#222;border:1px solid var(--line);border-radius:4px;padding:9px 13px}
+button{cursor:pointer}
+button:hover,button.on{border-color:var(--orange)}
+button.on{background:#3a2418}
+input[type=text],textarea,select{width:100%}
+textarea{resize:vertical}
+label{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tag{display:inline-block;border:1px solid var(--orange);color:var(--orange);font-size:11px;padding:1px 7px;border-radius:3px}
+.good{color:#82bd79;font-weight:700}
+.bad{color:#ff6b57;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a href="/">← Início</a>
+<h1>Treino</h1>
+<div class="muted" id="stats">Carregando...</div>
+<div class="bad" id="problem" role="alert"></div>
+
+<div class="panel" id="empty" hidden></div>
+
+<div class="panel" id="card" hidden>
+  <div class="muted"><span id="meta"></span> <span class="tag" id="unreviewed">não revisada — não conta no desempenho</span></div>
+  <p class="pre" id="question"></p>
+  <form id="answer-form">
+    <label>1. Qual é a sua certeza?</label>
+    <div class="row" id="confidence">
+      <button type="button" data-v="1">1 · chute</button>
+      <button type="button" data-v="2">2 · quase</button>
+      <button type="button" data-v="3">3 · certeza</button>
+    </div>
+    <label for="response">2. Sua resposta (em múltipla escolha, só a letra)</label>
+    <input type="text" id="response" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <div class="row"><button id="send">Responder</button></div>
+  </form>
+  <div id="result" hidden>
+    <p id="verdict"></p>
+    <p class="pre" id="explanation"></p>
+    <p class="muted" id="due"></p>
+    <div id="error-box">
+      <label>Por que errou?</label>
+      <div class="row" id="errors">
+        <button type="button" data-v="palavra_desconhecida">Palavra desconhecida</button>
+        <button type="button" data-v="gramatica">Gramática</button>
+        <button type="button" data-v="interpretacao">Interpretação</button>
+        <button type="button" data-v="nao_reconheci_no_audio">Não reconheci no áudio</button>
+        <button type="button" data-v="tempo">Tempo</button>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" id="review">Conferi o gabarito: marcar como revisada</button>
+      <button type="button" id="next">Próxima</button>
+    </div>
+  </div>
+</div>
+
+<details class="panel">
+  <summary>Cadastrar questão</summary>
+  <form id="new-form">
+    <label for="skill">Módulo</label>
+    <select id="skill"><option value="reading">Reading</option><option value="listening">Listening</option><option value="writing">Writing</option></select>
+    <label for="task_type">Tipo</label>
+    <select id="task_type">
+      <option value="lacuna_aberta">Lacuna (escrever a palavra)</option>
+      <option value="lacuna_multipla_escolha">Lacuna de múltipla escolha</option>
+      <option value="outro">Outro</option>
+    </select>
+    <label for="q">Questão (alternativas A) B) C) D) aqui mesmo)</label>
+    <textarea id="q" rows="5" required></textarea>
+    <label for="a">Resposta certa (várias aceitas: separe com | )</label>
+    <input type="text" id="a" required autocomplete="off">
+    <label for="e">Explicação</label>
+    <textarea id="e" rows="3"></textarea>
+    <div class="row"><button>Salvar questão</button><span class="muted" id="saved"></span></div>
+  </form>
+</details>
+
+<script>
+const $ = id => document.getElementById(id);
+let item = null, confidence = 0, attempt = null, startedAt = 0;
+
+async function api(path, body){
+  const response = await fetch(path, body && {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if(!response.ok) throw new Error(data.error || "HTTP " + response.status);
+  return data;
+}
+
+// Mostra o erro na tela em vez de falhar em silêncio.
+function guard(fn){
+  return async event => {
+    if(event) event.preventDefault();
+    $("problem").textContent = "";
+    try{ await fn(event); }
+    catch(error){ $("problem").textContent = "Erro: " + error.message; }
+  };
+}
+
+const br = iso => iso.split("-").reverse().join("/");
+
+function select(groupId, value){
+  document.querySelectorAll(`#${groupId} button`).forEach(
+    b => b.classList.toggle("on", b.dataset.v === value));
+}
+
+function showStats(data){
+  const score = data.attempts
+    ? `${data.correct}/${data.attempts} acertos em questões revisadas`
+    : "sem respostas em questões revisadas";
+  $("stats").textContent = `Para hoje: ${data.due} de ${data.total} · ${score}`;
+}
+
+async function load(){
+  const data = await api("/api/train/next");
+  showStats(data);
+  item = data.item; confidence = 0; attempt = null;
+  $("card").hidden = !item;
+  $("empty").hidden = !!item;
+  if(!item){
+    $("empty").textContent = !data.total
+      ? "Nenhuma questão cadastrada ainda. Use o formulário abaixo."
+      : "Sessão completa. Próxima revisão: " + (data.next_date ? br(data.next_date) : "—");
+    return;
+  }
+  $("meta").textContent = `${item.skill} · ${item.task_type.replace(/_/g, " ")}`;
+  $("unreviewed").hidden = !!item.reviewed;
+  $("question").textContent = item.question;
+  $("response").value = "";
+  $("response").readOnly = false;
+  select("confidence", "");
+  $("send").hidden = false;
+  $("result").hidden = true;
+  startedAt = Date.now();
+}
+
+$("confidence").addEventListener("click", event => {
+  const value = event.target.dataset.v;
+  if(!value || attempt) return;
+  confidence = Number(value);
+  select("confidence", value);
+  $("response").focus();
+});
+
+$("answer-form").addEventListener("submit", guard(async () => {
+  if(attempt || $("send").disabled) return;
+  if(!confidence) throw new Error("marque a certeza antes de responder.");
+  $("send").disabled = true;
+  try{
+    const result = await api("/api/train/answer", {
+      item_id: item.id, response: $("response").value, confidence,
+      seconds: Math.min(86400, Math.round((Date.now() - startedAt) / 1000))
+    });
+    attempt = result.attempt_id;
+    $("response").readOnly = true;
+    $("send").hidden = true;
+    $("result").hidden = false;
+    $("verdict").textContent = result.correct ? "Certo" : "Errado — resposta: " + result.answer;
+    $("verdict").className = result.correct ? "good" : "bad";
+    $("explanation").textContent = result.explanation;
+    $("due").textContent = "Volta em " + br(result.due_date);
+    $("error-box").hidden = result.correct;
+    select("errors", "");
+    $("review").hidden = !!item.reviewed;
+    $("review").disabled = false;
+    showStats(await api("/api/train/next"));
+  }finally{
+    $("send").disabled = false;
+  }
+}));
+
+$("errors").addEventListener("click", guard(async event => {
+  const value = event.target.dataset.v;
+  if(!value) return;
+  await api("/api/train/error", {attempt_id: attempt, error_type: value});
+  select("errors", value);
+}));
+
+$("review").addEventListener("click", guard(async () => {
+  await api("/api/train/review", {item_id: item.id});
+  $("review").disabled = true;
+  $("unreviewed").hidden = true;
+}));
+
+$("next").addEventListener("click", guard(load));
+
+$("new-form").addEventListener("submit", guard(async () => {
+  await api("/api/train/items", {
+    skill: $("skill").value, task_type: $("task_type").value,
+    question: $("q").value, answer: $("a").value, explanation: $("e").value
+  });
+  $("q").value = $("a").value = $("e").value = "";
+  $("saved").textContent = "Questão salva.";
+  // Não troca a questão que está na tela no meio de uma resposta.
+  if(!item) await load();
+  else showStats(await api("/api/train/next"));
+}));
+
+guard(load)();
+</script>
+</body>
+</html>

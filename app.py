@@ -27,6 +27,7 @@ TRAINING_POST = {
 PAGES = {
     "/": BASE_DIR / "Interface" / "index.html",
     "/Interface/index.html": BASE_DIR / "Interface" / "index.html",
+    "/treino": BASE_DIR / "Interface" / "treino.html",
 }
 
 

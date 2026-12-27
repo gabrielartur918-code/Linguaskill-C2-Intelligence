@@ -42,6 +42,8 @@ button{cursor:pointer}
   letter-spacing:2px;margin:43px 0 13px 10px
 }
 .nav{display:grid;gap:6px}
+.nav a{color:#aaa39a;text-decoration:none;padding:12px;border-radius:7px;font-size:13px}
+.nav a:hover{color:var(--cream);background:#29231f}
 .nav button{
   color:#aaa39a;background:transparent;border:0;
   text-align:left;padding:12px;border-radius:7px;
@@ -59,6 +61,7 @@ main{flex:1;min-width:0;padding:30px 4.5%;max-width:1500px;margin:auto;width:100
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .eyebrow{font:10px 'DM Mono',monospace;letter-spacing:2px;color:var(--orange)}
 .date{font:11px 'DM Mono',monospace;color:var(--muted)}
+.topbar a{display:none}
 .hero{
   margin-top:35px;position:relative;overflow:hidden;
   min-height:285px;background:#21130f;border:1px solid #493022;
@@ -152,6 +155,7 @@ main{flex:1;min-width:0;padding:30px 4.5%;max-width:1500px;margin:auto;width:100
 }
 @media(max-width:650px){
   .sidebar{display:none}
+  .topbar a{display:inline}
   main{padding:22px 17px}
   .hero{padding:25px;min-height:260px}
   .hero:before{right:-210px}
@@ -182,6 +186,7 @@ main{flex:1;min-width:0;padding:30px 4.5%;max-width:1500px;margin:auto;width:100
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav">
     <button class="active" data-view="home"><span class="symbol">✳</span>Overview</button>
+    <a href="/treino"><span class="symbol">✎</span>Treino</a>
     <button data-view="english"><span class="symbol">◈</span>English Skills</button>
     <button data-view="essence"><span class="symbol">✦</span>The Essence</button>
     <button data-view="practical"><span class="symbol">↗</span>Practical Intelligence</button>
@@ -200,6 +205,7 @@ main{flex:1;min-width:0;padding:30px 4.5%;max-width:1500px;margin:auto;width:100
 <main>
   <div class="topbar">
     <div class="eyebrow">INDEPENDENT LEARNING INTELLIGENCE</div>
+    <a href="/treino" style="color:#ff5a1f">✎ TREINO</a>
     <div class="date" id="today"></div>
   </div>
 
