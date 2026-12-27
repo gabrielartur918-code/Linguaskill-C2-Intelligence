@@ -1,12 +1,27 @@
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlparse
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
+from Engine import training
+
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "Database" / "knowledge.db"
+
+TRAINING_GET = {
+    "/api/train/next": training.next_item,
+    "/api/writing/history": training.writing_history,
+}
+TRAINING_POST = {
+    "/api/train/items": training.add_item,
+    "/api/train/answer": training.answer_item,
+    "/api/train/error": training.set_error_type,
+    "/api/train/review": training.mark_reviewed,
+    "/api/writing/save": training.save_writing,
+}
 
 # Só estes arquivos podem ser entregues pelo servidor.
 PAGES = {
@@ -42,6 +57,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"error": "Forbidden"}, 403)
 
         path = urlparse(self.path).path
+
+        if path in TRAINING_GET:
+            try:
+                with closing(sqlite3.connect(DB_PATH)) as conn, conn:
+                    return self.send_json(TRAINING_GET[path](conn))
+            except sqlite3.Error as error:
+                return self.send_json({"error": str(error)}, 500)
 
         if path.startswith("/api/"):
             try:
@@ -114,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
 
         path = urlparse(self.path).path
 
-        if path != "/api/sources":
+        if path != "/api/sources" and path not in TRAINING_POST:
             return self.send_json({"error": "Endpoint not found"}, 404)
 
         try:
@@ -124,6 +146,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"error": "Invalid request size"}, 400)
 
             data = json.loads(self.rfile.read(length).decode("utf-8"))
+
+            if not isinstance(data, dict):
+                return self.send_json({"error": "Invalid JSON"}, 400)
+
+            if path in TRAINING_POST:
+                try:
+                    with closing(sqlite3.connect(DB_PATH)) as conn, conn:
+                        result = TRAINING_POST[path](conn, data)
+                except ValueError as error:
+                    return self.send_json({"error": str(error)}, 400)
+                return self.send_json(result)
 
             title = str(data.get("title", "")).strip()
 
