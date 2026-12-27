@@ -134,11 +134,11 @@ Busca semântica, redesenho visual, novos agentes, coleta em massa de artigos.
 
 Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTube, OpenAlex e Ollama simulados (o Ollama real só em chamadas curtas).
 
-**Segurança: Fase 0 NÃO aplicada**
+**Segurança: Fase 0 concluída (testada)**
 
-- `app.py` entrega `.env`, banco e `.git` (resposta 200). Escuta só em 127.0.0.1.
-- POST com origem de outro site é aceito (201).
-- Git existe, com 1 commit antigo; `app.py` e `index.html` têm mudanças sem commit.
+- `app.py` entrega só a tela e a API; `.env`, banco, `.git` e o resto retornam 404. Escuta só em 127.0.0.1.
+- Host ou origem de outro site: 403. POST que não seja JSON: 415.
+- Cópia do banco: `Backups/knowledge_fase0_20261227_014555.db` (abre e as contagens batem). As cópias estão só neste computador.
 
 **Roda**
 
@@ -182,7 +182,7 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 
 \## Próximo passo
 
-Aplicar a Fase 0 (cópia do banco, `.gitignore`, commit do estado atual, proteger `app.py`). Depois, Fase 2: prazo 3/jan.
+Fase 2 (treino): mostrar o plano e esperar o ok. Prazo: 3/jan.
 
 
 

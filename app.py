@@ -2,26 +2,46 @@
 import json
 import sqlite3
 from pathlib import Path
-from urllib.parse import urlparse, parse_qs
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import urlparse
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "Database" / "knowledge.db"
 
+# Só estes arquivos podem ser entregues pelo servidor.
+PAGES = {
+    "/": BASE_DIR / "Interface" / "index.html",
+    "/Interface/index.html": BASE_DIR / "Interface" / "index.html",
+}
 
-class Handler(SimpleHTTPRequestHandler):
+
+class Handler(BaseHTTPRequestHandler):
+
+    def send_body(self, body, content_type, status=200):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def send_json(self, data, status=200):
         response = json.dumps(data, ensure_ascii=False).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(response)))
-        self.end_headers()
-        self.wfile.write(response)
+        self.send_body(response, "application/json; charset=utf-8", status)
+
+    def local_hosts(self):
+        port = self.server.server_address[1]
+        return {f"127.0.0.1:{port}", f"localhost:{port}"}
+
+    def do_HEAD(self):
+        self.do_GET()
 
     def do_GET(self):
-        parsed = urlparse(self.path)
-        path = parsed.path
+        if self.headers.get("Host") not in self.local_hosts():
+            return self.send_json({"error": "Forbidden"}, 403)
+
+        path = urlparse(self.path).path
 
         if path.startswith("/api/"):
             try:
@@ -75,12 +95,23 @@ class Handler(SimpleHTTPRequestHandler):
             except sqlite3.Error as error:
                 return self.send_json({"error": str(error)}, 500)
 
-        if path == "/":
-            self.path = "/Interface/index.html"
+        page = PAGES.get(path)
+        if page is None:
+            return self.send_json({"error": "Not found"}, 404)
 
-        return super().do_GET()
+        return self.send_body(page.read_bytes(), "text/html; charset=utf-8")
 
     def do_POST(self):
+        if self.headers.get("Host") not in self.local_hosts():
+            return self.send_json({"error": "Forbidden"}, 403)
+
+        origin = self.headers.get("Origin")
+        if origin and origin not in {f"http://{h}" for h in self.local_hosts()}:
+            return self.send_json({"error": "Forbidden"}, 403)
+
+        if self.headers.get_content_type() != "application/json":
+            return self.send_json({"error": "Content-Type must be application/json"}, 415)
+
         path = urlparse(self.path).path
 
         if path != "/api/sources":
@@ -131,7 +162,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("localhost", 8000), Handler)
+    server = HTTPServer(("127.0.0.1", 8000), Handler)
 
     print("LINGUASKILL C2 INTELLIGENCE", flush=True)
     print("Servidor iniciado!", flush=True)
