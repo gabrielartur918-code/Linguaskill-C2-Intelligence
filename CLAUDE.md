@@ -1,5 +1,3 @@
-powershell -Command "Set-Content -Path 'CLAUDE.md' -Encoding UTF8 -Value @'
-
 \# Projeto Linguaskill (The Road to C2)
 
 
@@ -189,8 +187,3 @@ Fase 2 (treino): mostrar o plano e esperar o ok. Prazo: 3/jan.
 \## Ao encerrar cada sessão
 
 Atualize \\"Estado atual\\", \\"Decisões\\" e \\"Próximo passo\\", de forma curta, e faça um commit.
-
-'@"
-
-
-
