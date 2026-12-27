@@ -1,0 +1,196 @@
+powershell -Command "Set-Content -Path 'CLAUDE.md' -Encoding UTF8 -Value @'
+
+\# Projeto Linguaskill (The Road to C2)
+
+
+
+\## Objetivo
+
+Ajudar Gabriel a render o máximo no Cambridge Linguaskill em \*\*1º de fevereiro de 2027\*\*.
+
+Uma mudança só vale se melhorar o treino, a correção ou a confiabilidade do que ele estuda.
+
+
+
+\## A prova (conferido no site da Cambridge em dez/2026)
+
+\- Módulos separados: Reading, Listening, Writing, Speaking. Gabriel não fará Speaking.
+
+\- Não existe módulo \\"Use of English\\": lacunas de gramática e vocabulário ficam no Reading.
+
+\- Writing: 55 min, digitado. E-mail (25%, mín. recomendado 50 palavras) e ensaio (75%, mín. 250).
+
+\- Reading e Listening são adaptativos.
+
+\- Escala: B2 160–179, C1 180–199, C2 200–210.
+
+\- Nível atual aproximado: B2. Maior dificuldade: Writing. Meta imediata: C1.
+
+\- PENDENTE: confirmar com o centro quais módulos caem na prova.
+
+
+
+\## O que existe (segundo descrição antiga; confirme no código antes de confiar)
+
+\- Automation/: research\_cycle.py, discover.py, evaluate\_core.py, triage\_preview.py, verify\_article.py, analyze\_article.py, analyze\_relationships.py, agent.py, ai\_bridge.py, enrich.py, enrich\_descriptions.py, check\_missing.py
+
+\- Engine/: analyzer.py, retrieval.py
+
+\- Database/knowledge.db (SQLite): sources, source\_contents, extracted\_evidence, evidence\_assessments, knowledge, knowledge\_evidence, knowledge\_relations, source\_search (FTS5)
+
+\- app.py (servidor em localhost:8000) e Interface/index.html
+
+\- Ollama local, computador com cerca de 8 GB de RAM
+
+
+
+\## Regras
+
+1\. Antes de editar, leia o código e mostre um plano curto. Espere o \\"ok\\".
+
+2\. Uma mudança por vez. Teste, mostre o resultado real e faça um commit.
+
+3\. Nunca mostre, copie nem envie o conteúdo do `.env`.
+
+4\. Antes de alterar o banco, faça uma cópia e confirme que ela abre.
+
+5\. Não apague arquivos nem dados. Mova o que for obsoleto para `\_arquivo/`.
+
+6\. Não invente. Se não verificou no código ou no banco, diga que não verificou.
+
+7\. Evidência só é válida se o trecho existir literalmente no texto da fonte.
+
+8\. Questões geradas por IA entram como \\"não revisadas\\" e não contam para o desempenho.
+
+9\. Explique em português simples.
+
+
+
+\## Ordem de trabalho
+
+Só avance quando o critério de pronto for cumprido.
+
+
+
+\### Fase 0: segurança
+
+\- Criar `.gitignore` (.env, \*.db, Backups/) ANTES do primeiro commit; instalar o Git.
+
+\- Cópia do banco.
+
+\- Confirmar que o servidor não entrega `.env` nem o banco, e escuta só em 127.0.0.1. Teste pelo código de resposta, sem exibir o conteúdo. Se esteve exposto em rede compartilhada, trocar a chave do YouTube.
+
+\- Pronto quando: commit inicial sem segredos e `/.env` retorna 404.
+
+
+
+\### Fase 1: diagnóstico
+
+\- Listar o que roda, o que quebra e o que está duplicado. Não corrigir ainda.
+
+\- Pronto quando: a seção \\"Estado atual\\" abaixo estiver preenchida com testes reais.
+
+
+
+\### Fase 2: treino (prioridade do projeto)
+
+\- Tabela `items`: id, skill, task\_type, question, answer, explanation, origin, reviewed, knowledge\_id (opcional), due\_date, streak.
+
+\- Tabela `attempts`: id, item\_id, done\_at, correct, seconds, confidence (1–3), error\_type.
+
+\- error\_type: palavra\_desconhecida, nao\_reconheci\_no\_audio, gramatica, interpretacao, tempo.
+
+\- Revisão após 1, 3, 7 e 14 dias; erro volta para 1 dia.
+
+\- Tela: uma questão por vez, pede a certeza, responde, mostra a explicação.
+
+\- Writing: editor com cronômetro de 55 min, contador de palavras e histórico das versões.
+
+\- Pronto quando: Gabriel fizer uma sessão completa e ela reaparecer na data certa.
+
+\- Se não estiver usável até 3/jan, usar Anki e planilha e seguir estudando.
+
+
+
+\### Fase 3: confiabilidade (só com a Fase 2 em uso)
+
+\- Ollama: definir `num\_ctx` e registrar `prompt\_eval\_count` para detectar cortes.
+
+\- SQLite: rodar `PRAGMA foreign\_key\_check`, depois ativar `PRAGMA foreign\_keys = ON`.
+
+\- Conferir por código os trechos das evidências já salvas.
+
+\- Registrar modelo e versão do prompt em cada avaliação.
+
+
+
+\### Não fazer antes da prova
+
+Busca semântica, redesenho visual, novos agentes, coleta em massa de artigos.
+
+
+
+\## Estado atual
+
+Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTube, OpenAlex e Ollama simulados (o Ollama real só em chamadas curtas).
+
+**Segurança: Fase 0 NÃO aplicada**
+
+- `app.py` entrega `.env`, banco e `.git` (resposta 200). Escuta só em 127.0.0.1.
+- POST com origem de outro site é aceito (201).
+- Git existe, com 1 commit antigo; `app.py` e `index.html` têm mudanças sem commit.
+
+**Roda**
+
+- Tela: carrega 5 métodos e 9 conhecimentos. APIs `stats`, `sources`, `knowledge`, `methods`: 200.
+- Com rede simulada: discover, enrich, enrich\_descriptions, check\_missing, research\_cycle, verify\_article, analyzer, agent, ai\_bridge.
+- Sem rede: analyze\_relationships (só conta blocos), retrieval (as duas buscas).
+- Ollama responde (qwen2.5:3b e llama3.2:1b). Também instalados: qwen3.5:0.8b e 2b.
+
+**Quebra ou não faz nada**
+
+- analyze\_article: `NameError: output_file`.
+- evaluate\_core e triage\_preview: rodam, mas não acham fontes. As 60 fontes com escopo `Linguaskill C2` ficam fora do filtro `core_review`.
+- evaluate\_core, triage\_preview, verify\_article, analyze\_article: só funcionam rodando da pasta do projeto.
+- init\_db.py cria só sources, knowledge e alternatives; o resto do esquema só existe no banco.
+- POST com `[]` derruba a conexão.
+- verify\_article sobrescreve a análise anterior (arquivo e banco) ao rodar de novo.
+- Tela: "Use of English" não é módulo; "Research Vault" e "Sources" são textos fixos; não há treino nem Writing.
+
+**Duplicado**
+
+- Idênticos: `analyzer_pre_table_integration.py` = `analyzer.py`; 3 cópias antigas de `index.html` + `index_backup.html` iguais entre si; `index_backup_20261221_235918` = `index_pre_method_vault`; 2 `app_pre_knowledge_ui` iguais.
+- Outras cópias antigas de app, analyzer e agent ficam ao lado dos arquivos atuais.
+- triage\_preview repete evaluate\_core; enrich e enrich\_descriptions fazem chamadas quase iguais.
+
+**Dados**
+
+- 183 fontes (2 títulos repetidos, nenhuma URL repetida), 274 evidências, 18 conhecimentos (9 ativos), 5 métodos.
+- Trechos das evidências: 6 literais, 268 só após normalizar (minúsculas, espaços, hífens), 0 não achados. O analyzer.py salva o trecho normalizado (contraria a regra 7).
+
+**Desempenho**
+
+- Ollama levou 158 s só para ler um texto de 4772 tokens (sem corte com `num_ctx` 8192). Não depender dele durante o treino.
+
+
+
+\## Decisões
+
+\- 27/12/2026: Writing volta ao escopo. Foco em treino antes de mais pesquisa.
+
+
+
+\## Próximo passo
+
+Aplicar a Fase 0 (cópia do banco, `.gitignore`, commit do estado atual, proteger `app.py`). Depois, Fase 2: prazo 3/jan.
+
+
+
+\## Ao encerrar cada sessão
+
+Atualize \\"Estado atual\\", \\"Decisões\\" e \\"Próximo passo\\", de forma curta, e faça um commit.
+
+'@"
+
+
+
