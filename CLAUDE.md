@@ -182,7 +182,7 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 
 \## Próximo passo
 
-Biblioteca de métodos: rodar o `--teste`, mostrar métodos e custo, esperar o ok antes da varredura completa.
+Biblioteca de métodos: código pronto em `Automation/run\_methods.py`. O `--teste` de 27/12 parou porque as chaves do `.env` são de exemplo (401). Trocar pelas chaves reais, rodar o `--teste`, mostrar métodos e custo e esperar o ok antes do `--completo`.
 
 
 
