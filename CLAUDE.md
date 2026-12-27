@@ -176,11 +176,13 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 
 \- 27/12/2026: Writing volta ao escopo. Foco em treino antes de mais pesquisa.
 
+\- 27/12/2026: a prioridade passa a ser a biblioteca do 1% essencial de métodos offline para Reading, Listening e Writing, com as fontes já salvas e busca via Tavily. Haiku 5.5 filtra e Sonnet 5.6 sintetiza, no lugar do Ollama. A Fase 2 fica pronta e parada. Esta decisão substitui, só para este trabalho, o veto à coleta em massa. Rodar `--teste` antes da varredura completa.
+
 
 
 \## Próximo passo
 
-Fase 2 (treino): mostrar o plano e esperar o ok. Prazo: 3/jan.
+Biblioteca de métodos: rodar o `--teste`, mostrar métodos e custo, esperar o ok antes da varredura completa.
 
 
 
