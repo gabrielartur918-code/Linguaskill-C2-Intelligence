@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linguaskill — Writing</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--orange:#ff5a1f;--cream:#f1e8d5;--muted:#99938a;--line:#34302c}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:24px 17px 60px;background:var(--bg);color:var(--cream);font:15px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--orange)}
+h1{font-size:22px;margin:12px 0}
+h2{font-size:17px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px;margin-top:16px}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button,textarea{font:inherit;color:var(--cream);background:#222;border:1px solid var(--line);border-radius:4px;padding:9px 13px}
+button{cursor:pointer}
+button:hover{border-color:var(--orange)}
+textarea{width:100%;resize:vertical}
+textarea:read-only{opacity:.65}
+label{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+#clock{font:700 28px ui-monospace,monospace;min-width:5ch}
+.ok{color:#82bd79}
+.bad{color:#ff6b57;font-weight:700}
+summary{cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a href="/">← Início</a> · <a href="/treino">Treino</a>
+<h1>Writing — 55 minutos</h1>
+
+<div class="bar">
+  <div class="row">
+    <span id="clock">55:00</span>
+    <button id="start">Começar</button>
+    <button id="save" hidden>Salvar versão</button>
+    <button id="finish" hidden>Encerrar</button>
+    <button id="reset" hidden>Nova sessão</button>
+  </div>
+  <div class="muted" id="status">Os dois textos dividem o mesmo tempo.</div>
+  <div class="bad" id="problem" role="alert"></div>
+</div>
+
+<div class="panel" data-task="email">
+  <h2>E-mail · 25% · mínimo recomendado: 50 palavras</h2>
+  <label for="email-prompt">Enunciado (cole aqui)</label>
+  <textarea id="email-prompt" rows="3"></textarea>
+  <label for="email-text">Seu texto</label>
+  <textarea id="email-text" rows="8" spellcheck="false" autocorrect="off"></textarea>
+  <div class="muted" id="email-count"></div>
+</div>
+
+<div class="panel" data-task="essay">
+  <h2>Ensaio · 75% · mínimo: 250 palavras</h2>
+  <label for="essay-prompt">Enunciado (cole aqui)</label>
+  <textarea id="essay-prompt" rows="3"></textarea>
+  <label for="essay-text">Seu texto</label>
+  <textarea id="essay-text" rows="20" spellcheck="false" autocorrect="off"></textarea>
+  <div class="muted" id="essay-count"></div>
+</div>
+
+<div class="panel">
+  <h2>Histórico de versões</h2>
+  <div id="history" class="muted">Carregando...</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const LIMIT = 55 * 60, KEY = "linguaskill-writing";
+const TASKS = {email: {name: "E-mail", min: 50}, essay: {name: "Ensaio", min: 250}};
+
+// O rascunho fica no navegador: recarregar não apaga o texto nem zera o tempo.
+let state = JSON.parse(localStorage.getItem(KEY) || "null") || blank();
+let saving = Promise.resolve(), timeUpHandled = false;
+
+function blank(){
+  const task = () => ({prompt: "", text: "", saved: ""});
+  return {session_id: "", started_at: 0, ended_at: 0, email: task(), essay: task()};
+}
+function persist(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+const words = text => (text.match(/\S+/g) || []).length;
+const elapsed = () => !state.started_at ? 0 :
+  Math.min(LIMIT, Math.floor(((state.ended_at || Date.now()) - state.started_at) / 1000));
+const running = () => state.started_at && !state.ended_at && elapsed() < LIMIT;
+
+async function api(path, body){
+  const response = await fetch(path, body && {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if(!response.ok) throw new Error(data.error || "HTTP " + response.status);
+  return data;
+}
+
+// Salva uma versão de cada texto que mudou. Um salvamento por vez.
+function saveVersions(){
+  saving = saving.catch(() => {}).then(async () => {
+    let count = 0;
+    for(const task of Object.keys(TASKS)){
+      const {prompt, text, saved} = state[task];
+      if(!text.trim() || text === saved) continue;
+      await api("/api/writing/save", {
+        session_id: state.session_id, task_type: task, prompt, text,
+        seconds_elapsed: elapsed()
+      });
+      state[task].saved = text;
+      persist();
+      count++;
+    }
+    if(count){
+      $("status").textContent = "Versão salva às " + new Date().toLocaleTimeString("pt-BR");
+      await loadHistory();
+    }
+    $("problem").textContent = "";
+  });
+  return saving.catch(error => {
+    $("problem").textContent = "Não salvou no banco (o rascunho continua nesta página): " + error.message;
+    throw error;
+  });
+}
+const trySave = () => saveVersions().catch(() => {});
+
+function render(){
+  const left = LIMIT - elapsed();
+  $("clock").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+  $("clock").className = left <= 300 && state.started_at ? "bad" : "";
+  $("start").hidden = !!state.started_at;
+  $("save").hidden = $("reset").hidden = !state.started_at;
+  $("finish").hidden = !running();
+  for(const [task, info] of Object.entries(TASKS)){
+    const count = words(state[task].text);
+    $(task + "-count").textContent = `${count} palavras (mínimo ${info.min})`;
+    $(task + "-count").className = count >= info.min ? "ok" : "muted";
+    $(task + "-text").readOnly = !running();
+  }
+  if(state.started_at && !running() && !timeUpHandled){
+    timeUpHandled = true;
+    $("status").textContent = state.ended_at ? "Sessão encerrada." : "Tempo esgotado.";
+    trySave();
+  }
+}
+
+async function loadHistory(){
+  const versions = await api("/api/writing/history");
+  const box = $("history");
+  if(!versions.length){ box.textContent = "Nenhuma versão salva ainda."; return; }
+  box.replaceChildren(...versions.map(v => {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = `${new Date(v.saved_at).toLocaleString("pt-BR")} · ${TASKS[v.task_type].name}`
+      + ` · ${v.word_count} palavras · minuto ${Math.floor(v.seconds_elapsed / 60)}`;
+    const body = document.createElement("p");
+    body.className = "pre";
+    body.textContent = (v.prompt ? "Enunciado: " + v.prompt + "\n\n" : "") + v.text;
+    details.append(summary, body);
+    return details;
+  }));
+}
+
+for(const task of Object.keys(TASKS)){
+  for(const field of ["prompt", "text"]){
+    const box = $(`${task}-${field}`);
+    box.value = state[task][field];
+    box.addEventListener("input", () => { state[task][field] = box.value; persist(); render(); });
+  }
+}
+
+$("start").addEventListener("click", () => {
+  state.session_id = "s" + Date.now();
+  state.started_at = Date.now();
+  persist(); render();
+  $("status").textContent = "Valendo. Uma versão é salva a cada minuto.";
+});
+$("save").addEventListener("click", trySave);
+$("finish").addEventListener("click", () => {
+  if(!confirm("Encerrar agora? Os textos ficam travados.")) return;
+  state.ended_at = Date.now();
+  persist(); render();
+});
+$("reset").addEventListener("click", async () => {
+  if(!confirm("Começar outra sessão? Os textos atuais vão para o histórico e a tela é limpa.")) return;
+  try{ await saveVersions(); }catch(e){ return; }  // sem salvar, não limpa
+  state = blank();
+  localStorage.removeItem(KEY);
+  location.reload();
+});
+
+setInterval(render, 500);
+setInterval(() => { if(running()) trySave(); }, 60000);
+render();
+loadHistory().catch(error => { $("history").textContent = "Erro: " + error.message; });
+</script>
+</body>
+</html>
