@@ -70,3 +70,9 @@ Triagem por IA a partir de título, canal e descrição. **Os vídeos não foram
 
 7. [📚 Linkers in English & Spanish | Organising academic text | Academic writing](https://www.youtube.com/watch?v=UvP0yBr28xo) — E-Zee English Teacher IELTS Examiner (12 min, nota 8)
    Revise conectores de adição, contraste, concessão e causa e resultado. Use-os em um parágrafo, prestando atenção à relação entre as ideias.
+
+8. [Cambridge C2 Proficiency (CPE): How to Write an Essay](https://www.youtube.com/watch?v=-4kI9ZW9_5c) — Teacher Phill (10 min, incluído a pedido)
+   Aprenda a planejar e estruturar uma redação (essay) do CPE, usando os timestamps para revisar cada parte. Depois, escreva a sua.
+
+9. [🔵 CPE Writing Sample and Correction - Describe A Relationship in Literature](https://www.youtube.com/watch?v=fvRaWa5XqEI) — iswearenglish (16 min, incluído a pedido)
+   Acompanhe a correção linha a linha de uma redação CPE sobre relacionamentos na literatura. Anote os erros e melhorias para evitá-los nos seus textos.

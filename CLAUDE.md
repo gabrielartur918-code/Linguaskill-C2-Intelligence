@@ -185,6 +185,7 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 - No banco: 19 fontes novas e 2 atualizadas, com `selection_status='selected'` (total 331). Integridade ok.
 - Ninguém assistiu aos vídeos: a triagem usou só título, canal, descrição e visualizações. Listening ficou fraco.
 - Cópia antes: `Backups/knowledge_pre_youtube_20261228_104835.db`.
+- Depois, incluídos a pedido 2 vídeos de Writing (essay e correção): 23 `selected`, 333 fontes. Cópia antes: `Backups/knowledge_pre_2videos_20261228_110349.db`.
 
 \## Decisões
 
