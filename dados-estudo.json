@@ -1,0 +1,1298 @@
+{
+  "descricao": "Métodos de estudo e conteúdo de referência de Reading, Listening e Writing (C2 / Linguaskill). Só papel e caneta, exceto onde indicado em observacao. Sem quizzes e sem Speaking.",
+  "categorias": [
+    "Vocabulário",
+    "Reading",
+    "Listening",
+    "Writing"
+  ],
+  "metodos": [
+    {
+      "id": 21,
+      "categoria": "Writing",
+      "titulo": "Autoavaliação com os critérios oficiais",
+      "o_que_estudar": "Identificar pontos fortes e fracos, calibrar a própria avaliação com a dos examinadores e avaliar o quanto está pronto para o exame.",
+      "como_estudar": [
+        "Aplique os critérios oficiais a uma redação de amostra antes de ver as notas e os comentários dos examinadores.",
+        "Anote se as suas notas e comentários coincidem com os deles.",
+        "Escreva um texto a partir de uma tarefa do exame e avalie-o por Conteúdo, Realização Comunicativa, Organização e Língua (C2); no Linguaskill, por Task Achievement, Language Resource e Text Organisation.",
+        "Verifique se os pontos-chave foram cobertos, se o leitor consegue acompanhar o texto e se a organização combina com o gênero.",
+        "Identifique erros recorrentes e vocabulário inadequado.",
+        "Consulte o glossário de termos usados nas escalas quando precisar."
+      ],
+      "materiais": [
+        "Amostras de redação com notas",
+        "escalas de avaliação C2",
+        "glossário de escrita",
+        "C2 Proficiency Writing checklist",
+        "descritores do Linguaskill.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 40,
+      "como_medir_progresso": "Notas por critério em cada texto e diferença entre a sua avaliação e a dos examinadores nas amostras.",
+      "parte_da_prova": "Writing do C2 Proficiency e do Linguaskill",
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    },
+    {
+      "id": 22,
+      "categoria": "Writing",
+      "titulo": "Estudo de respostas-modelo com comentários",
+      "o_que_estudar": "Entender o que o nível C2 exige e aprender registro, estrutura e linguagem com outros textos.",
+      "como_estudar": [
+        "Escolha uma resposta-modelo de um livro, de provas práticas ou do manual.",
+        "Leia os comentários do examinador, quando houver.",
+        "Observe como o autor responde a cada parte da pergunta, incluindo o conteúdo-chave.",
+        "Escolha um critério mais difícil para você e anote o que o autor faz bem.",
+        "Escreva um texto em estilo de exame e compare com o modelo.",
+        "Para a Task 2, se quiser, copie o modelo à mão para absorver estrutura, expressões e vocabulário."
+      ],
+      "materiais": [
+        "C2 Proficiency Handbook for Teachers",
+        "Proficiency Masterclass",
+        "Objective Proficiency.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 40,
+      "como_medir_progresso": "Um modelo analisado por sessão, com pontos fortes anotados em um critério e um texto seu comparado com ele.",
+      "parte_da_prova": "Writing Partes 1 e 2 do C2 Proficiency",
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    },
+    {
+      "id": 23,
+      "categoria": "Writing",
+      "titulo": "Planejamento de 10 minutos antes de escrever",
+      "o_que_estudar": "Tornar o planejamento automático e rápido e controlar melhor o conteúdo e a organização.",
+      "como_estudar": [
+        "Escolha questões de provas anteriores.",
+        "Leia a tarefa e identifique os pontos obrigatórios e o leitor.",
+        "Escolha a estrutura adequada ao tipo de texto.",
+        "Monte um plano com introdução, parágrafos de tópico e conclusão, listando as ideias principais.",
+        "Comece a escrever só quando o plano estiver pronto.",
+        "Repita com várias questões."
+      ],
+      "materiais": [
+        "Questões de provas anteriores.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 30,
+      "como_medir_progresso": "Número de planos feitos e tempo gasto em cada um (meta: cerca de 10 minutos).",
+      "parte_da_prova": "Writing Partes 1 e 2",
+      "nivel_prioridade": "SSS",
+      "origem_video": true
+    },
+    {
+      "id": 24,
+      "categoria": "Writing",
+      "titulo": "Escrita cronometrada com limite de palavras",
+      "o_que_estudar": "Cumprir o tempo e a extensão exigidos e não perder tempo contando palavras na prova.",
+      "como_estudar": [
+        "Resolva tarefas de prova com limite rígido de tempo, simulando as condições reais.",
+        "Respeite o limite de palavras (240–280 ou 280–320).",
+        "Treine escrever entre 520 e 600 palavras em cerca de 90 minutos.",
+        "Conte as palavras em cada prática e aprenda como esses tamanhos ficam na sua letra."
+      ],
+      "materiais": [
+        "Tarefas de prova.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 90,
+      "como_medir_progresso": "Tempo usado e número de palavras de cada texto.",
+      "parte_da_prova": "Writing do C2 Proficiency",
+      "nivel_prioridade": "SSS",
+      "origem_video": false
+    },
+    {
+      "id": 25,
+      "categoria": "Writing",
+      "titulo": "Tradução reversa com comparação ao original",
+      "o_que_estudar": "Perceber a distância entre compreender e produzir em inglês e descobrir o que ainda não controla.",
+      "como_estudar": [
+        "Escolha um texto curto em inglês e leia até compreendê-lo bem.",
+        "Traduza-o para a sua língua, captando o sentido e não palavra por palavra.",
+        "Mais tarde, traduza de volta para o inglês sem consultar o original.",
+        "Compare frase a frase com o original.",
+        "Anote as palavras e frases omitidas em um glossário de lacunas.",
+        "Revise o glossário toda semana."
+      ],
+      "materiais": [
+        "Textos em inglês de boa qualidade (editorial",
+        "trecho literário ou carta formal).",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 40,
+      "como_medir_progresso": "Número de diferenças e omissões em relação ao original e itens do glossário de lacunas já dominados.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    },
+    {
+      "id": 26,
+      "categoria": "Writing",
+      "titulo": "Linguagem cautelosa (hedging) em revisão",
+      "o_que_estudar": "Ajustar a força de cada afirmação à evidência, sem soar certo demais nem vago.",
+      "como_estudar": [
+        "Destaque cada afirmação do texto.",
+        "Anote a evidência de cada uma e a força dela.",
+        "Suavize as absolutas com modais (may, might, could), verbos (appear, seem, suggest) ou advérbios e adjetivos (possibly, generally, likely).",
+        "Remova ressalvas acumuladas que deixam o argumento confuso.",
+        "Leia em voz alta para perceber a mudança de tom."
+      ],
+      "materiais": [
+        "Seus próprios textos.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 20,
+      "como_medir_progresso": "Número de afirmações absolutas ajustadas e de ressalvas em excesso removidas por texto.",
+      "parte_da_prova": "Writing (ensaio)",
+      "nivel_prioridade": "SSS",
+      "origem_video": false
+    },
+    {
+      "id": 27,
+      "categoria": "Writing",
+      "titulo": "Paráfrase com transformações de palavras e estrutura",
+      "o_que_estudar": "Reformular ideias com flexibilidade, mantendo o sentido.",
+      "como_estudar": [
+        "Leia e compreenda o texto antes de reescrever; se ajudar, faça antes um resumo oral ou um mapa.",
+        "Use frases de textos lidos, do seu próprio texto ou de transcrições de listening.",
+        "Mude a ordem das palavras ou das orações (por exemplo, adjetivo vira oração relativa).",
+        "Troque vocabulário por sinônimos, mude a classe das palavras ou a voz ativa e passiva.",
+        "Verifique se o sentido foi preservado."
+      ],
+      "materiais": [
+        "Textos",
+        "seus próprios escritos e transcrições.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 25,
+      "como_medir_progresso": "Número de frases reescritas mantendo o sentido e quantas ainda ficaram quase copiadas.",
+      "parte_da_prova": "Use of English Parte 4, Reading Partes 6 e 7 e Writing Parte 1",
+      "nivel_prioridade": "SSS",
+      "origem_video": false
+    },
+    {
+      "id": 28,
+      "categoria": "Writing",
+      "titulo": "Resumir e avaliar dois textos",
+      "o_que_estudar": "Resumir e avaliar pontos-chave com as próprias palavras.",
+      "como_estudar": [
+        "Leia os dois textos de cerca de 100 palavras cada.",
+        "Escolha os pontos principais.",
+        "Reescreva com suas palavras, sem omitir pontos-chave.",
+        "Escreva um ensaio de 240 a 280 palavras integrando resumo, avaliação e ideias próprias.",
+        "Compare com um resumo modelo e com o original para achar trechos copiados."
+      ],
+      "materiais": [
+        "Tarefas de Writing Parte 1 e resumos modelo.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 50,
+      "como_medir_progresso": "Pontos-chave cobertos (comparando com resumo modelo), trechos copiados e número de palavras.",
+      "parte_da_prova": "Writing Parte 1 do C2 Proficiency",
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    },
+    {
+      "id": 29,
+      "categoria": "Writing",
+      "titulo": "Revisão do próprio texto em várias passagens",
+      "o_que_estudar": "Transformar a checagem gramatical em revisão de precisão, coesão e registro.",
+      "como_estudar": [
+        "Escolha um parágrafo que você escreveu. Copie-o à mão em outra folha ou deixe passar um dia antes de revisar.",
+        "Primeira passagem: concordância, tempos verbais, artigos e preposições.",
+        "Segunda passagem: palavras de referência e conexões entre orações.",
+        "Examine também o registro.",
+        "Verifique se o tema foi coberto e se as ideias são eficazes para o público.",
+        "Leia em voz alta."
+      ],
+      "materiais": [
+        "Seus próprios textos.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 20,
+      "como_medir_progresso": "Número de problemas corrigidos em cada passagem.",
+      "parte_da_prova": "Writing",
+      "nivel_prioridade": "SSS",
+      "origem_video": false
+    },
+    {
+      "id": 30,
+      "categoria": "Listening",
+      "titulo": "Escuta intensiva com diagnóstico pela transcrição",
+      "o_que_estudar": "Descobrir onde e por que a compreensão falhou.",
+      "como_estudar": [
+        "Escolha um trecho curto e um pouco difícil ou uma parte de simulado.",
+        "Ouça sem ler e responda ou escreva o que entendeu.",
+        "Compare com a transcrição e localize a frase que justifica a resposta.",
+        "Classifique a falha: palavra desconhecida, som não reconhecido, fronteira entre palavras, gramática ou frase longa.",
+        "Ouça de novo com a transcrição."
+      ],
+      "materiais": [
+        "Provas-modelo de Listening impressas com transcrição",
+        "Papel e caneta",
+        "Áudio tocando em outro aparelho"
+      ],
+      "tempo_minutos": 25,
+      "como_medir_progresso": "Erros por causa em cada trecho e acertos por parte ao longo das semanas.",
+      "parte_da_prova": "Listening Partes 1 a 4",
+      "nivel_prioridade": "SSS",
+      "origem_video": false,
+      "observacao": "Precisa de áudio tocando em outro aparelho. No papel: transcrição impressa e caneta."
+    },
+    {
+      "id": 31,
+      "categoria": "Listening",
+      "titulo": "Ditado completo ou parcial",
+      "o_que_estudar": "Discriminar sons e reconhecer limites de palavras na fala conectada.",
+      "como_estudar": [
+        "Escolha um trecho curto de áudio autêntico.",
+        "Ouça e escreva tudo, ou preencha apenas as lacunas.",
+        "Ouça várias vezes para completar o que faltou.",
+        "Confira e corrija os erros logo em seguida.",
+        "Ouça de novo frase por frase e pare quando a qualidade cair."
+      ],
+      "materiais": [
+        "Trecho curto de áudio autêntico (BBC Learning English, VOA Learning English ou livros da Cambridge)",
+        "Papel e caneta",
+        "Áudio tocando em outro aparelho"
+      ],
+      "tempo_minutos": 20,
+      "como_medir_progresso": "Número de palavras ou lacunas corretas e erros de transcrição.",
+      "parte_da_prova": "Listening Parte 2",
+      "nivel_prioridade": "SSS",
+      "origem_video": false,
+      "observacao": "Precisa de áudio tocando em outro aparelho. No papel: a transcrição impressa serve de gabarito."
+    },
+    {
+      "id": 32,
+      "categoria": "Listening",
+      "titulo": "Dictogloss: ouvir, anotar e reconstruir o texto",
+      "o_que_estudar": "Unir escuta e escrita, perceber lacunas e prestar atenção à forma gramatical.",
+      "como_estudar": [
+        "Veja o tema e o vocabulário-chave.",
+        "Ouça um texto curto uma primeira vez sem anotar.",
+        "Ouça de novo anotando apenas palavras-chave.",
+        "Reconstrua o texto, de preferência em dupla ou grupo, sem tentar copiar palavra por palavra.",
+        "Compare com o original e analise as diferenças."
+      ],
+      "materiais": [
+        "Textos curtos lidos ou gravados.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 30,
+      "como_medir_progresso": "Ideias incluídas na reconstrução (completa 1, parcial 0,5, ausente 0) e palavras-alvo usadas.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "S",
+      "origem_video": false
+    },
+    {
+      "id": 33,
+      "categoria": "Listening",
+      "titulo": "Shadowing: repetir o áudio com pouco atraso",
+      "o_que_estudar": "Melhorar a percepção da fala conectada, o ritmo e a pronúncia.",
+      "como_estudar": [
+        "Escolha um áudio curto que você compreenda bem (cerca de 80–90%).",
+        "Ouça antes sem falar e leia a transcrição; se mais de uma palavra em dez for desconhecida, troque o clipe.",
+        "Leia em voz alta junto com o áudio.",
+        "Repita sem o texto, com pequeno atraso, imitando ritmo e entonação.",
+        "Sem gravar: depois, compare o que você falou com a transcrição impressa e marque no papel as palavras que saíram diferentes."
+      ],
+      "materiais": [
+        "Áudio curto com transcrição impressa",
+        "Papel e caneta",
+        "Áudio tocando em outro aparelho"
+      ],
+      "tempo_minutos": 15,
+      "como_medir_progresso": "Gravação semanal comparada com o original e com a da primeira semana.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "SS",
+      "origem_video": false,
+      "observacao": "Precisa de áudio tocando em outro aparelho para repetir. A gravação foi trocada por comparação no papel."
+    },
+    {
+      "id": 34,
+      "categoria": "Listening",
+      "titulo": "Prever a resposta antes de ouvir",
+      "o_que_estudar": "Direcionar a escuta para o ponto que decide a questão.",
+      "como_estudar": [
+        "Leia as perguntas antes da gravação.",
+        "Destaque as palavras-chave e pense em outras formas de dizer as mesmas ideias.",
+        "Identifique o foco: atitude, objetivo ou concordância.",
+        "Crie uma resposta provisória antes de ver as opções ou de ouvir.",
+        "Ouça e confirme."
+      ],
+      "materiais": [
+        "Tarefas de Listening impressas",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 20,
+      "como_medir_progresso": "Acertos por parte e quantas previsões se aproximaram da resposta.",
+      "parte_da_prova": "Listening do C2 Proficiency",
+      "nivel_prioridade": "SS",
+      "origem_video": false,
+      "observacao": "Precisa de tarefas impressas (perguntas) antes do áudio."
+    },
+    {
+      "id": 35,
+      "categoria": "Listening",
+      "titulo": "Identificar distratores e mudanças de opinião",
+      "o_que_estudar": "Entender por que a resposta certa é certa e por que as erradas enganam.",
+      "como_estudar": [
+        "Responda uma seção completa.",
+        "Ouça a frase inteira antes de escrever.",
+        "Note sinais de correção, como 'actually', 'hold on' e 'I mean'.",
+        "Registre a posição final de cada falante, não só o primeiro comentário.",
+        "Na transcrição, marque as pistas da resposta e os trechos que distraem."
+      ],
+      "materiais": [
+        "Seções de Listening com transcrição impressa",
+        "Papel e caneta",
+        "Áudio tocando em outro aparelho"
+      ],
+      "tempo_minutos": 30,
+      "como_medir_progresso": "Número de erros causados por distratores em cada seção.",
+      "parte_da_prova": "Listening, incluindo a Parte 3",
+      "nivel_prioridade": "SS",
+      "origem_video": false,
+      "observacao": "Precisa de áudio em outro aparelho e transcrição impressa."
+    },
+    {
+      "id": 36,
+      "categoria": "Listening",
+      "titulo": "Escuta extensiva com materiais variados",
+      "o_que_estudar": "Acompanhar o sentido continuamente, com vários sotaques e temas.",
+      "como_estudar": [
+        "Escolha séries, filmes, podcasts, palestras ou notícias de temas variados.",
+        "Se precisar, comece com legendas em inglês e depois retire-as.",
+        "Faça poucas pausas e não pare por uma palavra desconhecida.",
+        "Ao final, diga o ponto principal e uma ideia de apoio."
+      ],
+      "materiais": [
+        "Podcasts, palestras ou notícias (áudio em outro aparelho)",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 30,
+      "como_medir_progresso": "Minutos ouvidos e, ao final, o ponto principal dito com uma ideia de apoio.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "SS",
+      "origem_video": false,
+      "observacao": "Este método depende de áudio ou vídeo em outro aparelho. Só o estudo (anotações) é feito com papel e caneta. Se não for possível usar outro aparelho, não aplique este método."
+    },
+    {
+      "id": 37,
+      "categoria": "Reading",
+      "titulo": "Leitura extensiva variada",
+      "o_que_estudar": "Ganhar fluência, velocidade e contato com vocabulário, estilos e gêneros.",
+      "como_estudar": [
+        "Escolha textos autênticos e variados que interessem: ficção, biografias, jornais, revistas, ensaios.",
+        "Leia regularmente, por exemplo 15 minutos por dia.",
+        "Deduza pelo contexto e evite parar em cada palavra.",
+        "Abandone o texto de que não gostar e escolha outro."
+      ],
+      "materiais": [
+        "Livros",
+        "jornais",
+        "revistas e artigos.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 30,
+      "como_medir_progresso": "Minutos e páginas lidos por dia.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    },
+    {
+      "id": 38,
+      "categoria": "Reading",
+      "titulo": "Leitura intensiva de trechos curtos",
+      "o_que_estudar": "Resolver dificuldades de compreensão e fixar gramática e vocabulário.",
+      "como_estudar": [
+        "Escolha um parágrafo ou página um pouco desafiador.",
+        "Defina um ou dois alvos gramaticais ou de vocabulário.",
+        "Sublinhe expressões de várias palavras e conectores.",
+        "Tente inferir as palavras desconhecidas e depois consulte.",
+        "Analise a estrutura, o tom e o sentido implícito.",
+        "Releia até ficar claro e anote para revisar."
+      ],
+      "materiais": [
+        "Artigos curtos ou trechos.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 25,
+      "como_medir_progresso": "Número de expressões e pontos gramaticais anotados e revisados.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "S",
+      "origem_video": false
+    },
+    {
+      "id": 39,
+      "categoria": "Reading",
+      "titulo": "Reconstrução de texto com parágrafos removidos",
+      "o_que_estudar": "Treinar coesão, coerência e estrutura do texto.",
+      "como_estudar": [
+        "Leia o texto base inteiro, sem as opções, para entender o argumento.",
+        "Para cada lacuna, escreva o que o trecho precisa fazer (contrastar, exemplificar, concluir).",
+        "Observe pronomes e conectivos antes e depois da lacuna.",
+        "Teste as opções uma lacuna por vez, lembrando que há um parágrafo sobrando.",
+        "Confira se o texto segue suavemente."
+      ],
+      "materiais": [
+        "Tarefas de Parte 6.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 25,
+      "como_medir_progresso": "Lacunas corretas e tempo por texto.",
+      "parte_da_prova": "Reading Parte 6 do C2 Proficiency",
+      "nivel_prioridade": "SS",
+      "origem_video": true
+    },
+    {
+      "id": 40,
+      "categoria": "Reading",
+      "titulo": "Prever e justificar antes de escolher a alternativa",
+      "o_que_estudar": "Não cair em alternativas que parecem plausíveis.",
+      "como_estudar": [
+        "Leia o texto rapidamente e depois com atenção.",
+        "Veja o enunciado sem as opções, sublinhe o trecho e preveja a resposta.",
+        "Compare com as alternativas, desconfiando das que só repetem palavras do texto.",
+        "Justifique cada resposta com o texto.",
+        "Entenda por que cada alternativa errada não funciona."
+      ],
+      "materiais": [
+        "Tarefas de Parte 5 com explicações.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 25,
+      "como_medir_progresso": "Acertos e quantas respostas foram justificadas com evidência do texto.",
+      "parte_da_prova": "Reading Parte 5 do C2 Proficiency",
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    },
+    {
+      "id": 41,
+      "categoria": "Reading",
+      "titulo": "Famílias de palavras e afixos",
+      "o_que_estudar": "Formar palavras a partir de uma base, inclusive formas negativas.",
+      "como_estudar": [
+        "Ao achar uma palavra nova, pesquise a família: verbo, substantivo, adjetivo, advérbio.",
+        "Inclua formas negativas e identifique prefixos, sufixos e raízes.",
+        "Organize em uma tabela.",
+        "Use a palavra em posições gramaticais diferentes em frases suas.",
+        "Nas tarefas, identifique primeiro a classe gramatical necessária."
+      ],
+      "materiais": [
+        "Bom dicionário de inglês.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 20,
+      "como_medir_progresso": "Número de famílias registradas e acertos em tarefas de formação de palavras.",
+      "parte_da_prova": "Use of English Parte 3",
+      "nivel_prioridade": "SSS",
+      "origem_video": false
+    },
+    {
+      "id": 42,
+      "categoria": "Reading",
+      "titulo": "Leitura cronometrada com skimming e scanning",
+      "o_que_estudar": "Ganhar velocidade e localizar informação sem perder a compreensão.",
+      "como_estudar": [
+        "Faça exercícios de leitura com tempo marcado.",
+        "Passe os olhos e busque a informação específica, sem ler cada palavra.",
+        "Associe cada item ao trecho correspondente.",
+        "Se medir a velocidade, responda perguntas sem voltar ao texto."
+      ],
+      "materiais": [
+        "Tarefas de correspondência múltipla e textos curtos.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 20,
+      "como_medir_progresso": "Tempo, palavras por minuto e acertos de compreensão.",
+      "parte_da_prova": "Reading Parte 7 do C2 Proficiency",
+      "nivel_prioridade": "SSS",
+      "origem_video": false
+    },
+    {
+      "id": 43,
+      "categoria": "Reading",
+      "titulo": "Transformações com palavra-chave e revisão de erros",
+      "o_que_estudar": "Dominar ativamente as estruturas gramaticais testadas.",
+      "como_estudar": [
+        "Identifique o ponto testado: passiva, condicional, discurso indireto, comparativo, phrasal verb ou colocação.",
+        "Complete com 3 a 8 palavras, sem alterar a palavra-chave.",
+        "Conte as palavras duas vezes.",
+        "Revise os erros, entenda o motivo e refaça.",
+        "Anote os padrões em um caderno e pratique-os regularmente."
+      ],
+      "materiais": [
+        "Exercícios de transformação e caderno.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 20,
+      "como_medir_progresso": "Acertos em 5 a 10 transformações por dia.",
+      "parte_da_prova": "Use of English Parte 4",
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    },
+    {
+      "id": 44,
+      "categoria": "Vocabulário",
+      "titulo": "Caderno lexical de chunks e colocações",
+      "o_que_estudar": "Aprender vocabulário e padrões gramaticais como unidades em contexto.",
+      "como_estudar": [
+        "Registre a expressão completa como apareceu, de preferência em uma frase.",
+        "Anote colocações, padrões gramaticais, registro e sinônimos.",
+        "Organize por temas ou em tabela.",
+        "Acrescente um exemplo.",
+        "Revise e reutilize as entradas."
+      ],
+      "materiais": [
+        "Caderno ou documento on-line",
+        "artigos acadêmicos e jornalísticos.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 15,
+      "como_medir_progresso": "Entradas novas e revisadas por semana.",
+      "parte_da_prova": "Use of English Partes 1 e 2",
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    },
+    {
+      "id": 45,
+      "categoria": "Vocabulário",
+      "titulo": "Recuperação ativa com repetição espaçada",
+      "o_que_estudar": "Fixar vocabulário e gramática na memória de longo prazo.",
+      "como_estudar": [
+        "Crie cartões com expressões completas.",
+        "Tente lembrar antes de ver a resposta.",
+        "Confira o feedback e corrija.",
+        "Espace as revisões em intervalos crescentes.",
+        "Na caixa de Leitner, o que errar volta para a primeira caixa."
+      ],
+      "materiais": [
+        "Cartões de papel ou sistema de repetição espaçada."
+      ],
+      "tempo_minutos": 15,
+      "como_medir_progresso": "Percentual de cartões recuperados corretamente.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "S",
+      "origem_video": true
+    },
+    {
+      "id": 46,
+      "categoria": "Vocabulário",
+      "titulo": "Método Goldlist: escrever, esperar e destilar",
+      "o_que_estudar": "Reter vocabulário e frases a longo prazo com intervalos e recuperação.",
+      "como_estudar": [
+        "Escreva à mão uma lista de cerca de 20 a 25 palavras ou frases, com data e significado.",
+        "Feche o caderno por cerca de duas semanas, sem revisar.",
+        "Tente lembrar os itens e marque os que já sabe.",
+        "Passe os não lembrados para uma nova lista (destilação).",
+        "Repita em intervalos de duas semanas."
+      ],
+      "materiais": [
+        "Caderno (A4 ou semelhante).",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 20,
+      "como_medir_progresso": "Itens lembrados em cada destilação.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "S",
+      "origem_video": false
+    },
+    {
+      "id": 47,
+      "categoria": "Writing",
+      "titulo": "Registro de erros por causa e tipo",
+      "o_que_estudar": "Corrigir erros recorrentes de forma sistemática.",
+      "como_estudar": [
+        "Registre cada erro por causa, categoria ou parte da prova, não como 'descuido'.",
+        "Conte os erros de cada categoria.",
+        "Observe os padrões ao longo das sessões.",
+        "Pratique a forma em itens curtos e depois em um parágrafo que a exija.",
+        "Revise o registro até os erros desaparecerem."
+      ],
+      "materiais": [
+        "Caderno ou planilha.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 15,
+      "como_medir_progresso": "Erros por categoria e palavras por erro ao longo do tempo.",
+      "parte_da_prova": null,
+      "nivel_prioridade": "S",
+      "origem_video": false
+    },
+    {
+      "id": 48,
+      "categoria": "Reading",
+      "titulo": "Simulado cronometrado com registro honesto",
+      "o_que_estudar": "Ter uma linha de base, treinar o tempo e distinguir memória de melhora real.",
+      "como_estudar": [
+        "Faça uma prova oficial respeitando os tempos reais.",
+        "Use as folhas de resposta quando houver.",
+        "Confira com as respostas oficiais.",
+        "Anote fonte, data, condições, notas e quem avaliou a escrita.",
+        "Identifique as áreas que precisam de mais atenção."
+      ],
+      "materiais": [
+        "Provas-modelo e provas anteriores oficiais.",
+        "Papel e caneta"
+      ],
+      "tempo_minutos": 90,
+      "como_medir_progresso": "Notas brutas por parte, com data, fonte e condições.",
+      "parte_da_prova": "Reading and Use of English, Writing e Listening do C2 Proficiency",
+      "nivel_prioridade": "SS",
+      "origem_video": false
+    }
+  ],
+  "conteudo_de_referencia": [
+    {
+      "id": 1,
+      "categoria": "Writing",
+      "titulo": "Inversões negativas",
+      "o_que_estudar": "Os fatos dizem que a inversão é uma marca do registro formal e aparece em modelos fortes de redação. Indo além dos fatos: quando uma expressão negativa ou restritiva abre a frase (Not only, Rarely, Under no circumstances), o auxiliar vem antes do sujeito. Use pouco, só quando a ênfase for útil.",
+      "exemplos": [
+        "Not only does remote work save time, but it also widens the pool of applicants.",
+        "Rarely have governments faced such a complex choice."
+      ],
+      "erro_comum": "Esquecer a inversão: \"Rarely governments have faced\" em vez de \"Rarely have governments faced\".",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 2,
+      "categoria": "Writing",
+      "titulo": "Cleft sentences",
+      "o_que_estudar": "A pesquisa não encontrou fonte para este tópico.",
+      "exemplos": [],
+      "erro_comum": null,
+      "prova": "both",
+      "verificado_no_texto_fonte": false
+    },
+    {
+      "id": 3,
+      "categoria": "Writing",
+      "titulo": "Participle clauses (orações participiais)",
+      "o_que_estudar": "Os modelos mais fortes usam orações participiais para ligar uma frase à ideia anterior. Indo além dos fatos: o sujeito escondido da oração participial deve ser o mesmo da oração principal.",
+      "exemplos": [
+        "Having possession of more and more items …",
+        "Faced with rising costs, many families have changed their habits."
+      ],
+      "erro_comum": "Deixar o particípio sem o sujeito certo: \"Walking to work, the traffic annoyed me.\"",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 4,
+      "categoria": "Writing",
+      "titulo": "Nominalização",
+      "o_que_estudar": "É transformar verbos e adjetivos em substantivos. O texto fica mais formal, curto e impessoal. Aprenda cada substantivo com sua preposição. Em excesso, a escrita fica abstrata e pesada.",
+      "exemplos": [
+        "the council's failure to act",
+        "The rapid growth of tourism has led to a rise in rents."
+      ],
+      "erro_comum": "Usar substantivos demais ou com a preposição errada.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 5,
+      "categoria": "Writing",
+      "titulo": "Hedging (ressalvas)",
+      "o_que_estudar": "Mostre o grau de certeza em vez de fazer afirmações absolutas. Escolha o verbo conforme a força da evidência (proves, shows, suggests). Limitar a afirmação (a quem ou quando ela vale) costuma ajudar muito. Não use ressalvas em definições, fatos aceitos ou no que você mesmo fez.",
+      "exemplos": [
+        "This suggests that, for many office workers, flexibility may improve morale.",
+        "I interviewed ten participants"
+      ],
+      "erro_comum": "Usar a mesma cautela em todas as frases, ou pôr ressalva em um fato seu (\"I may have interviewed\").",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 6,
+      "categoria": "Writing",
+      "titulo": "Registro formal e semiformal",
+      "o_que_estudar": "Ajuste o tom ao leitor e ao gênero e mantenha a consistência. No formal, evite contrações, gírias, linguagem muito emotiva e intensificadores vagos. Na redação do C2, fique entre neutro e formal. Saber passar do formal ao semiformal é um diferencial.",
+      "exemplos": [
+        "I am writing to express my concern about the proposed changes.",
+        "I'd suggest giving the new scheme a few months before judging it."
+      ],
+      "erro_comum": "Misturar expressões coloquiais e contrações em um texto formal.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 7,
+      "categoria": "Writing",
+      "titulo": "Ensaio do CPE (240–280 palavras)",
+      "o_que_estudar": "É a Parte 1, obrigatória. Você resume e avalia duas fontes de cerca de 100 palavras cada e acrescenta as suas próprias ideias. Vale 20 pontos. Cubra todos os pontos do enunciado e identifique o leitor, que costuma estar implícito.",
+      "exemplos": [
+        "While the first text stresses economic benefits, the second questions their long-term cost."
+      ],
+      "erro_comum": "Só resumir os dois textos, sem dar as próprias ideias.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 8,
+      "categoria": "Writing",
+      "titulo": "Síntese e argumento no ensaio do CPE",
+      "o_que_estudar": "Junte os pontos dos dois textos em um só argumento, avalie-os, acrescente sua opinião e use suas próprias palavras. É um texto discursivo, sem clichês. Um autor desaconselha abrir com pergunta retórica.",
+      "exemplos": [
+        "Both writers see flexibility as valuable, although the first presents it as a benefit to employees while the second questions its effect on teamwork."
+      ],
+      "erro_comum": "Apenas resumir sem avaliar, ou copiar frases dos textos.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 9,
+      "categoria": "Writing",
+      "titulo": "Segunda tarefa do CPE (280–320: artigo, carta, relatório, resenha)",
+      "o_que_estudar": "Escolha uma entre três tarefas (artigo, carta, relatório ou resenha). Vale 20 pontos. Use as convenções do gênero de forma natural e com tom consistente. Algumas fontes de terceiros falam em quatro ou cinco opções; siga a informação oficial.",
+      "exemplos": [
+        "If you think city parks are only for children, think again."
+      ],
+      "erro_comum": "Usar organização de outro gênero, como \"Firstly\" e \"In conclusion\" em uma carta, ou uma frase por linha em um artigo.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 10,
+      "categoria": "Writing",
+      "titulo": "Relatório e carta formal no CPE",
+      "o_que_estudar": "O relatório analisa uma experiência ou situação passada: o que funcionou, o que não funcionou e o que melhorar. A carta formal precisa de objetivo claro, estrutura fixa e fechamento curto, com Yours sincerely ou Yours faithfully conforme a saudação.",
+      "exemplos": [
+        "The aim of this report is to assess the recent training programme and to recommend improvements.",
+        "I look forward to hearing from you. Yours faithfully,"
+      ],
+      "erro_comum": "Usar \"Yours faithfully\" depois de uma saudação com o nome da pessoa.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 11,
+      "categoria": "Writing",
+      "titulo": "E-mail do Linguaskill",
+      "o_que_estudar": "É a Parte 1: mínimo de 50 palavras, 25% da nota de Writing. Responda aos três pontos pedidos, em cerca de 15 minutos. A prova toda dura 55 minutos e é digitada. Um bom e-mail não compensa um ensaio fraco.",
+      "exemplos": [
+        "Thanks for your message. I'd be happy to help with the event, and I can suggest two possible venues."
+      ],
+      "erro_comum": "Deixar de responder a um dos pontos.",
+      "prova": "linguaskill",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 12,
+      "categoria": "Writing",
+      "titulo": "Ensaio do Linguaskill",
+      "o_que_estudar": "É a Parte 2 da versão geral: mínimo recomendado de 250 palavras e 75% da nota de Writing. Na versão Business, a tarefa é um relatório. Há fontes antigas ou divergentes que citam 180 ou 210–240 palavras; confira as amostras atuais da Cambridge.",
+      "exemplos": [
+        "Although online learning offers flexibility, it cannot fully replace face-to-face contact."
+      ],
+      "erro_comum": "Escrever menos que o mínimo ou estudar com material no formato antigo.",
+      "prova": "linguaskill",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 13,
+      "categoria": "Writing",
+      "titulo": "Critérios de nota: C2 Proficiency",
+      "o_que_estudar": "Há quatro notas de 0 a 5: Content, Communicative Achievement (adequação à tarefa e ao leitor), Organisation e Language. Nota 3 ou mais indica nível C2; 1 e 2 indicam C1. Erros que confundem o leitor são penalizados.",
+      "exemplos": [
+        "Dear Sir or Madam, I am writing with regard to your recent announcement."
+      ],
+      "erro_comum": "Usar estilo inadequado, como muito formal em um e-mail a um amigo (exemplo geral do critério).",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 14,
+      "categoria": "Writing",
+      "titulo": "Critérios de nota: Linguaskill",
+      "o_que_estudar": "Nas descrições de banda, a 6.0 (C1 e acima) pede todos os pontos desenvolvidos, efeito muito positivo no leitor, texto coeso, no formato certo, e raras imprecisões. A 5.0 (C1) aceita imprecisões ocasionais. A 4.0 (B2) aceita erros que não impedem a comunicação. É preciso atingir o tamanho mínimo. Resposta fora do tema recebe 0.",
+      "exemplos": [
+        "There are two main reasons why I support this proposal, and I will consider each in turn."
+      ],
+      "erro_comum": "Omitir pontos-chave, incluir conteúdo irrelevante ou ficar abaixo do tamanho.",
+      "prova": "linguaskill",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 15,
+      "categoria": "Writing",
+      "titulo": "Coesão e organização",
+      "o_que_estudar": "No C2, espera-se organização coerente, com ampla variedade de recursos coesivos usados com flexibilidade. A coesão vem também de pronomes, referência e padrões de frase, não só de conectivos.",
+      "exemplos": [
+        "there are those who are",
+        "This trend, however, is not without its critics."
+      ],
+      "erro_comum": "Repetir os mesmos conectivos ou usá-los em excesso.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 16,
+      "categoria": "Writing",
+      "titulo": "Orações concessivas",
+      "o_que_estudar": "Modelos fortes usam whilst, although, even though e in spite of para contrastar ideias.",
+      "exemplos": [
+        "In spite of its popularity, the scheme has serious flaws.",
+        "Even though costs have fallen, access remains unequal."
+      ],
+      "erro_comum": "Escrever \"in spite of\" seguido de sujeito e verbo, ou usar \"of\" depois de \"despite\".",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 17,
+      "categoria": "Writing",
+      "titulo": "Impessoalidade e voz passiva",
+      "o_que_estudar": "Em texto acadêmico formal, estruturas impessoais dão tom mais objetivo, e os julgamentos devem ter razões. Isso vale para o estilo acadêmico; não encontrei fonte oficial que peça voz passiva no ensaio do CPE.",
+      "exemplos": [
+        "It is argued that...",
+        "It is often claimed that technology isolates people."
+      ],
+      "erro_comum": null,
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 18,
+      "categoria": "Writing",
+      "titulo": "Vocabulário preciso e colocações",
+      "o_que_estudar": "Vocabulário menos comum vale quando é preciso e natural. Forçar palavras difíceis atrapalha. Aprenda colocações (palavras que costumam andar juntas).",
+      "exemplos": [
+        "conduct research",
+        "reach a conclusion"
+      ],
+      "erro_comum": "Errar a colocação, como \"make a crime\" em vez de \"commit a crime\".",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 19,
+      "categoria": "Writing",
+      "titulo": "Paráfrase e resumo de fontes",
+      "o_que_estudar": "Entenda a ideia antes de reescrever. Mude as palavras e também a estrutura, sem alterar o sentido. Isso é essencial para resumir os textos do ensaio do CPE.",
+      "exemplos": [
+        "Original: \"Cities are growing fast.\" Paraphrase: \"Urban areas are expanding at a rapid rate.\""
+      ],
+      "erro_comum": "Copiar trechos ou trocar só poucas palavras.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 20,
+      "categoria": "Writing",
+      "titulo": "Frases: clareza, variedade e frases incompletas",
+      "o_que_estudar": "Frases com orações demais confundem. Varie o tamanho: uma frase curta depois de várias longas destaca uma ideia. Evite fragmentos e prolixidade.",
+      "exemplos": [
+        "Yet the evidence tells a different story."
+      ],
+      "erro_comum": "Deixar um fragmento como frase: \"Because Victor wants to buy a computer.\"",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 21,
+      "categoria": "Writing",
+      "titulo": "Planejamento e revisão",
+      "o_que_estudar": "Um autor sugere, para o ensaio do CPE, cerca de 45 minutos: 10 a 15 de plano, cerca de 20 de escrita e 10 de revisão. É uma recomendação, não uma regra. Na revisão, procure erros repetidos e os que confundem o leitor.",
+      "exemplos": [
+        "Plan: point from text 1, point from text 2, evaluation, my view."
+      ],
+      "erro_comum": "Começar a escrever sem plano e não revisar.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 22,
+      "categoria": "Reading",
+      "titulo": "As 7 partes do Reading and Use of English (CPE)",
+      "o_que_estudar": "A prova dura 1h30, tem 7 partes e 53 questões. Partes: 1 múltipla escolha em lacunas; 2 lacunas abertas; 3 formação de palavras; 4 transformação de frases; 5 múltipla escolha sobre um texto; 6 parágrafos removidos; 7 correspondência múltipla. As partes 2 a 4 contam para Use of English; as partes 1 e 5 a 7, para Reading. Resposta errada não tira ponto, então não deixe nada em branco.",
+      "exemplos": [
+        "If you are not sure, make a sensible guess and move on."
+      ],
+      "erro_comum": "Deixar questões em branco por medo de errar.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 23,
+      "categoria": "Reading",
+      "titulo": "Parte 1: multiple-choice cloze",
+      "o_que_estudar": "Um texto com 8 lacunas e 4 opções em cada. Testa vocabulário preciso, principalmente colocações e expressões fixas; às vezes aparecem phrasal verbs ou expressões de ligação. A Cambridge avisa: uma opção que repete palavra do texto não é necessariamente a certa.",
+      "exemplos": [
+        "The new findings cast doubt on the original theory."
+      ],
+      "erro_comum": "Escolher pelo sentido geral sem ver quais palavras combinam com a opção.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 24,
+      "categoria": "Reading",
+      "titulo": "Parte 2: open cloze",
+      "o_que_estudar": "Um texto com 8 lacunas, sem opções. Use só uma palavra por lacuna, nunca uma expressão ou contração. Costumam faltar palavras gramaticais: preposição, artigo, conjunção ou verbo auxiliar. A ortografia precisa estar correta.",
+      "exemplos": [
+        "Not only did she finish early, but she also helped the others."
+      ],
+      "erro_comum": "Escrever duas palavras ou uma contração na mesma lacuna.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 25,
+      "categoria": "Reading",
+      "titulo": "Parte 3: word formation (formação de palavras)",
+      "o_que_estudar": "Um texto com 8 lacunas. Cada uma vem com uma palavra-base em maiúsculas que você deve transformar com prefixos, sufixos, mudanças internas ou composição. Veja que classe de palavra a frase pede e se o sentido é positivo ou negativo.",
+      "exemplos": [
+        "His sudden (APPEAR) disappearance puzzled everyone."
+      ],
+      "erro_comum": "Errar a ortografia da palavra formada, como em 'occurrence' ou 'responsibility'.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 26,
+      "categoria": "Reading",
+      "titulo": "Parte 4: key word transformations",
+      "o_que_estudar": "São 6 frases para reescrever com a palavra-chave, sem mudá-la. Não use mais de 8 palavras, contando a palavra-chave, e não escreva a frase inteira. Fontes de terceiros indicam de 3 a 8 palavras, com contrações contando como duas. Cada item vale até 2 pontos. Há uma fonte que fala em 5 palavras, mas a regra oficial é de até 8.",
+      "exemplos": [
+        "Do you mind if I watch you while you paint? (OBJECTION) → Do you have any objection to my watching you while you paint?"
+      ],
+      "erro_comum": "Alterar a palavra-chave, passar de 8 palavras ou errar a preposição ou o tempo verbal.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 27,
+      "categoria": "Reading",
+      "titulo": "Parte 5: múltipla escolha de leitura",
+      "o_que_estudar": "Um texto longo com 6 perguntas de quatro opções sobre detalhes, opiniões, atitudes e inferências. Cuidado com opções que repetem palavras do texto, mas mudam o alcance da ideia (only, never, the main reason). Observe ressalvas como may, tends to e arguably.",
+      "exemplos": [
+        "The policy may, in part, explain the decline."
+      ],
+      "erro_comum": "Marcar a opção só porque ela repete palavras do texto.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 28,
+      "categoria": "Reading",
+      "titulo": "Parte 6: gapped text",
+      "o_que_estudar": "Um texto longo do qual foram retirados 7 parágrafos, que você deve recolocar. Segundo terceiros, há 8 opções e uma sobra. Siga a lógica e a coesão. Se uma opção já foi usada, reconsidere: a escolha anterior pode estar errada.",
+      "exemplos": [
+        "This approach, however, soon ran into difficulties."
+      ],
+      "erro_comum": "Ligar trechos apenas por palavras, nomes ou datas repetidos.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 29,
+      "categoria": "Reading",
+      "titulo": "Parte 7: multiple matching",
+      "o_que_estudar": "Você relaciona perguntas ou afirmações a seções de um texto. As seções podem ser escolhidas mais de uma vez. Procure a paráfrase da ideia inteira: a resposta raramente repete as mesmas palavras, e uma ideia parecida pode não responder a tudo.",
+      "exemplos": [
+        "Question: Who regrets a hasty decision? Text: 'Looking back, I wish I had taken more time.'"
+      ],
+      "erro_comum": "Aceitar um trecho que corresponde só a parte da pergunta.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 30,
+      "categoria": "Reading",
+      "titulo": "Preposições dependentes",
+      "o_que_estudar": "Alguns verbos, adjetivos e substantivos pedem uma preposição específica. Isso é útil no open cloze e nas transformações. Estude a palavra junto com a preposição, como um bloco.",
+      "exemplos": [
+        "She has no objection to working late.",
+        "The report casts doubt on their claims."
+      ],
+      "erro_comum": "Traduzir a preposição do português, como em 'depend of' em vez de 'depend on'.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 31,
+      "categoria": "Reading",
+      "titulo": "Phrasal verbs formais",
+      "o_que_estudar": "Phrasal verbs aparecem nas transformações e, às vezes, na Parte 1. Para textos formais, vale priorizar os de registro mais formal (essa seleção é uma sugestão nossa). Estude verbo e partícula juntos, com exemplos antes de tentar adivinhar. Em um estudo, lembrar a partícula foi mais difícil que lembrar o verbo.",
+      "exemplos": [
+        "The committee will carry out a thorough review.",
+        "Several objections were put forward at the meeting."
+      ],
+      "erro_comum": "Trocar a partícula do phrasal verb.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 32,
+      "categoria": "Reading",
+      "titulo": "Conectores e marcadores discursivos",
+      "o_que_estudar": "Conectores mostram contraste, causa e adição. Ajudam nas lacunas e a acompanhar o argumento nos textos longos. Expressões como 'in all likelihood' são listadas no nível C2.",
+      "exemplos": [
+        "In all likelihood, the results will be confirmed.",
+        "The plan was ambitious; nevertheless, it succeeded."
+      ],
+      "erro_comum": null,
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 33,
+      "categoria": "Reading",
+      "titulo": "Prefixos e sufixos",
+      "o_que_estudar": "Na Parte 3, prefixos e sufixos mudam o sentido ou a classe da palavra. Estude famílias de palavras: verbo, substantivo, adjetivo, advérbio e formas negativas (os grupos de exemplo são nossos).",
+      "exemplos": [
+        "rely, reliable, unreliable, reliability",
+        "The instructions were misleading and incomplete."
+      ],
+      "erro_comum": "Esquecer o prefixo negativo quando o contexto pede o sentido oposto.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 34,
+      "categoria": "Reading",
+      "titulo": "Fontes de leitura",
+      "o_que_estudar": "A Cambridge usa textos de ficção, não ficção, jornais, revistas e internet, com cerca de 3.000 palavras no total na prova. Leia sobre temas variados, inclusive especializados.",
+      "exemplos": [
+        "I read one long article on an unfamiliar subject every day."
+      ],
+      "erro_comum": "Ler apenas sobre os assuntos de que já gosta.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 35,
+      "categoria": "Reading",
+      "titulo": "Formato do Reading no Linguaskill",
+      "o_que_estudar": "O teste é adaptativo: não há número fixo de questões e a dificuldade se ajusta às respostas. Dura cerca de 40 minutos, no máximo 59, com correção automática. Termina quando seu nível está claro. Questões mais difíceis são bom sinal. Não há penalização por erro.",
+      "exemplos": [
+        "The questions are getting harder, so I will stay calm and keep going."
+      ],
+      "erro_comum": "Desanimar quando as questões ficam difíceis ou esperar ver todos os tipos de tarefa.",
+      "prova": "linguaskill",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 36,
+      "categoria": "Reading",
+      "titulo": "Tipos de tarefa de leitura no Linguaskill",
+      "o_que_estudar": "Open cloze: 5 lacunas com uma palavra gramatical. Multiple-choice cloze: 5 lacunas, com 4 opções do B2 para cima. Texto com 5 perguntas de múltipla escolha. Parágrafos removidos: 5 lacunas e 6 opções. Frases removidas: 5 lacunas e 8 opções. Correspondência entre 4 textos sobre o mesmo tema.",
+      "exemplos": [
+        "Despite the delay, the project was completed on budget."
+      ],
+      "erro_comum": "Achar que todas as opções serão usadas; há distratores.",
+      "prova": "linguaskill",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 37,
+      "categoria": "Reading",
+      "titulo": "Resultados e escala no CPE",
+      "o_que_estudar": "De 200 a 230 na Cambridge English Scale o certificado é C2; de 180 a 199, é C1. A nota geral é a média de cinco pontuações: Reading, Use of English, Writing, Listening e Speaking. Não é preciso passar em cada parte.",
+      "exemplos": [
+        "An overall score of 200 is enough for a Grade C at C2."
+      ],
+      "erro_comum": "Achar que existe uma porcentagem fixa de aprovação, como 60%.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 38,
+      "categoria": "Reading",
+      "titulo": "Escala do Linguaskill",
+      "o_que_estudar": "Segundo terceiros, o Linguaskill informa níveis de B1 a C2. A faixa de 200 a 210 é C2 e a de 180 a 199 é C1. Abaixo de B1 o módulo aparece como 'Not reported'. Essa escala é do Linguaskill e não deve ser misturada com os critérios do CPE.",
+      "exemplos": [
+        "My target on the Linguaskill Reading module is at least 200."
+      ],
+      "erro_comum": null,
+      "prova": "linguaskill",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 39,
+      "categoria": "Reading",
+      "titulo": "Colocações e expressões idiomáticas",
+      "o_que_estudar": "Colocações são palavras que costumam aparecer juntas. No C2 também há sentidos figurados e mais expressões idiomáticas. Aprenda em blocos, pois o sentido literal de um idiom pode enganar.",
+      "exemplos": [
+        "She makes a point of answering every letter herself.",
+        "His opinion carries considerable weight."
+      ],
+      "erro_comum": "Usar combinações não naturais, como 'cheap cost' em vez de 'low cost'.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 40,
+      "categoria": "Reading",
+      "titulo": "Vocabulário e leitura extensiva",
+      "o_que_estudar": "Para ler com conforto, conhecer cerca de 95% a 98% das palavras é uma boa referência, não uma regra de prova. A leitura extensiva ajuda na fluência. Combine-a com estudo atento, porque formas que você não nota podem passar despercebidas.",
+      "exemplos": [
+        "I read for the main idea first and study new expressions afterwards."
+      ],
+      "erro_comum": "Parar em cada palavra desconhecida e perder a ideia principal.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 41,
+      "categoria": "Reading",
+      "titulo": "Revisão espaçada e recuperação ativa",
+      "o_que_estudar": "Tentar lembrar uma palavra sem olhar tende a ajudar mais que só reler. Espalhe as revisões ao longo dos dias e confira as respostas.",
+      "exemplos": [
+        "Cover the meaning and try to recall it before checking."
+      ],
+      "erro_comum": "Apenas reler listas e achar que já aprendeu.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 42,
+      "categoria": "Reading",
+      "titulo": "Gestão do tempo",
+      "o_que_estudar": "Um autor sugere no máximo 5 minutos para cada uma das partes 1, 2 e 3 e até 12 minutos para a Parte 4. É uma recomendação, não uma regra da prova. Treine com provas oficiais e relógio.",
+      "exemplos": [
+        "I will skip this gap and come back to it later."
+      ],
+      "erro_comum": "Gastar tempo demais em uma única lacuna.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 43,
+      "categoria": "Listening",
+      "titulo": "Formato do Listening do CPE",
+      "o_que_estudar": "Quatro partes, cerca de 40 minutos, 30 questões. Cada gravação é ouvida duas vezes.",
+      "exemplos": [],
+      "erro_comum": null,
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 44,
+      "categoria": "Listening",
+      "titulo": "Parte 2: completar frases",
+      "o_que_estudar": "Nove frases com uma lacuna. A resposta são palavras ou grupos curtos, em geral até três palavras, escritas exatamente como você ouviu. A ortografia conta.",
+      "exemplos": [],
+      "erro_comum": "Parafrasear com as próprias palavras ou escrever mais do que a lacuna pede.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 45,
+      "categoria": "Listening",
+      "titulo": "Parte 4: duas tarefas ao mesmo tempo",
+      "o_que_estudar": "Cinco falantes e duas tarefas, com oito opções em cada uma; três sobram. Desde novembro de 2025, na versão digital, a resposta é arrastada até o lugar.",
+      "exemplos": [],
+      "erro_comum": "Marcar pelo assunto e não pelo que a tarefa pergunta.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 46,
+      "categoria": "Listening",
+      "titulo": "Distrator: palavra repetida",
+      "o_que_estudar": "Uma opção que repete palavras do áudio pode dizer outra coisa. Compare a ideia, não a palavra.",
+      "exemplos": [
+        "Audio: 'I expected the course to be expensive, but it was free.' Trap option: 'The course was expensive.'"
+      ],
+      "erro_comum": "Escolher a opção só porque ouviu a mesma palavra.",
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 47,
+      "categoria": "Listening",
+      "titulo": "Distrator: concordância com 'no'",
+      "o_que_estudar": "Um 'no' pode concordar com uma opinião negativa dita antes, e não discordar.",
+      "exemplos": [
+        "A: 'It wasn't very convincing.' B: 'No, it wasn't.' (B agrees)"
+      ],
+      "erro_comum": null,
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 48,
+      "categoria": "Listening",
+      "titulo": "Paráfrase entre pergunta e áudio",
+      "o_que_estudar": "A resposta raramente aparece com as palavras da pergunta: mudam o vocabulário, a gramática ou a ordem.",
+      "exemplos": [
+        "Question: 'Why was she reluctant?' Audio: 'I really didn't fancy the idea.'"
+      ],
+      "erro_comum": null,
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 49,
+      "categoria": "Listening",
+      "titulo": "Opinião implícita e atitude",
+      "o_que_estudar": "Às vezes a opinião não é dita. É preciso ouvir nas entrelinhas: atitude, intenção e tom. Espere o fim do turno, porque o sentido pode virar no final.",
+      "exemplos": [
+        "'Well, it was certainly... an experience.'"
+      ],
+      "erro_comum": null,
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 50,
+      "categoria": "Listening",
+      "titulo": "Connected speech (fala conectada)",
+      "o_que_estudar": "Na fala natural há reduções, ligações, sons que somem e formas fracas, que os livros pouco ensinam. Treine com trechos curtos e confira na transcrição.",
+      "exemplos": [
+        "'gonna' (going to), 'wanna' (want to), 'kinda' (kind of)"
+      ],
+      "erro_comum": "Não perceber onde uma palavra termina e a outra começa.",
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 51,
+      "categoria": "Listening",
+      "titulo": "Sotaques",
+      "o_que_estudar": "A pesquisa achou material sobre fala nativa rápida e sobre entonação e sotaque no shadowing. Não encontrei uma lista oficial de sotaques cobrados.",
+      "exemplos": [],
+      "erro_comum": null,
+      "prova": "both",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 52,
+      "categoria": "Listening",
+      "titulo": "Materiais de áudio",
+      "o_que_estudar": "A prova usa entrevistas, debates, aulas e apresentações. Use material curto e verificável para escuta intensiva e material que você consiga acompanhar para a extensiva.",
+      "exemplos": [],
+      "erro_comum": null,
+      "prova": "cpe",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 53,
+      "categoria": "Listening",
+      "titulo": "Formato do Listening no Linguaskill",
+      "o_que_estudar": "Adaptativo, sem número fixo de questões, com até 59 minutos. Inclui múltipla escolha, completar frases e correspondência.",
+      "exemplos": [],
+      "erro_comum": null,
+      "prova": "linguaskill",
+      "verificado_no_texto_fonte": true
+    },
+    {
+      "id": 54,
+      "categoria": "Listening",
+      "titulo": "Linguaskill: completar o resumo de um monólogo",
+      "o_que_estudar": "Cinco frases com lacuna resumem um monólogo de 300 a 400 palavras. Cada lacuna aceita até três palavras do áudio e no máximo 24 caracteres.",
+      "exemplos": [],
+      "erro_comum": null,
+      "prova": "linguaskill",
+      "verificado_no_texto_fonte": true
+    }
+  ]
+}
