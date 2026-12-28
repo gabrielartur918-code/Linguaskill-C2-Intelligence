@@ -1,468 +1,247 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Linguaskill C2 Intelligence</title>
+<link rel="icon" href="data:,">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg:#101010;
-  --panel:#191919;
-  --panel2:#202020;
-  --orange:#ff5a1f;
-  --red:#e52b18;
-  --cream:#f1e8d5;
-  --muted:#99938a;
-  --line:#34302c;
-}
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap');
+:root{--bg:#101010;--panel:#191919;--orange:#ff5a1f;--cream:#f1e8d5;--muted:#a39d93;--line:#34302c;--green:#82bd79}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--cream);
-  font-family:'DM Sans',sans-serif;min-height:100vh;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;flex-shrink:0;padding:28px 20px;
-  border-right:1px solid var(--line);background:#141414;
-  display:flex;flex-direction:column;
-}
-.brand{font-family:'Archivo Black',sans-serif;font-size:19px;line-height:1.1}
-.brand span{color:var(--orange)}
-.brand small{
-  display:block;font:10px 'DM Mono',monospace;
-  color:var(--muted);letter-spacing:2px;margin-top:9px
-}
-.nav-label{
-  color:#716b64;font:10px 'DM Mono',monospace;
-  letter-spacing:2px;margin:43px 0 13px 10px
-}
-.nav{display:grid;gap:6px}
-.nav a{color:#aaa39a;text-decoration:none;padding:12px;border-radius:7px;font-size:13px}
-.nav a:hover{color:var(--cream);background:#29231f}
-.nav button{
-  color:#aaa39a;background:transparent;border:0;
-  text-align:left;padding:12px;border-radius:7px;
-  font-size:13px;transition:.2s
-}
-.nav button:hover,.nav button.active{
-  color:var(--cream);background:#29231f
-}
-.nav button.active{border-left:3px solid var(--orange)}
-.nav .symbol{display:inline-block;width:27px;color:var(--orange)}
-.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:20px}
-.status{font:10px 'DM Mono',monospace;color:#9c958b;line-height:2}
-.status b{color:#82bd79}
-main{flex:1;min-width:0;padding:30px 4.5%;max-width:1500px;margin:auto;width:100%}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:2px;color:var(--orange)}
-.date{font:11px 'DM Mono',monospace;color:var(--muted)}
-.topbar a{display:none}
-.hero{
-  margin-top:35px;position:relative;overflow:hidden;
-  min-height:285px;background:#21130f;border:1px solid #493022;
-  padding:38px;border-radius:5px;
-}
-.hero:before{
-  content:"";position:absolute;right:-50px;top:-110px;
-  width:390px;height:390px;border-radius:50%;
-  background:repeating-conic-gradient(from 10deg,#ff5a1f 0 8deg,#9c210f 8deg 14deg,#17100e 14deg 20deg);
-  opacity:.75;filter:contrast(1.3)
-}
-.hero:after{
-  content:"";position:absolute;right:90px;bottom:-120px;
-  width:220px;height:220px;border:35px solid #ff5a1f;
-  transform:rotate(35deg);opacity:.55
-}
-.hero-content{position:relative;z-index:1;max-width:650px}
-.hero h1{
-  font:clamp(38px,6vw,72px)/.95 'Archivo Black',sans-serif;
-  letter-spacing:-3px;margin:20px 0 16px;text-transform:uppercase
-}
-.hero h1 span{color:var(--orange)}
-.hero p{color:#c0b4a5;font-size:13px;max-width:440px;line-height:1.7}
-.hero-tag{
-  display:inline-block;border:1px solid #7b4029;padding:7px 10px;
-  color:#ff9a6e;font:10px 'DM Mono',monospace;letter-spacing:1px
-}
-.section-head{
-  display:flex;justify-content:space-between;align-items:end;
-  margin:38px 0 16px;gap:15px
-}
-.section-head h2{font:22px 'Archivo Black',sans-serif;margin:0}
-.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  padding:18px;min-height:160px;position:relative;overflow:hidden;
-  border-radius:4px;transition:.2s;cursor:pointer
-}
-.card:hover{transform:translateY(-3px);border-color:var(--orange)}
-.card .number{font:10px 'DM Mono',monospace;color:var(--orange)}
-.card h3{font:19px 'Archivo Black',sans-serif;margin:25px 0 8px}
-.card p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
-.card .arrow{position:absolute;right:17px;top:15px;color:#716b64}
-.card:after{
-  content:"";position:absolute;width:75px;height:75px;
-  border:12px solid var(--orange);border-radius:50%;
-  right:-42px;bottom:-42px;opacity:.18
-}
-.card:nth-child(2):after{border-color:var(--red);border-radius:0;transform:rotate(35deg)}
-.card:nth-child(3):after{border-color:#a65b38}
-.card:nth-child(4):after{border-color:#d3a45b}
-.feature-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:13px}
-.feature{
-  background:var(--panel);border:1px solid var(--line);
-  padding:22px;border-radius:4px;min-height:175px
-}
-.feature h3{font:20px 'Archivo Black',sans-serif;margin:12px 0}
-.feature p{color:var(--muted);font-size:12px;line-height:1.7;max-width:520px}
-.feature .label{font:10px 'DM Mono',monospace;color:var(--orange);letter-spacing:1px}
-.search{
-  background:#191919;border:1px solid var(--line);color:var(--cream);
-  padding:11px 14px;border-radius:4px;width:min(280px,100%);outline:none;
-  font-size:12px
-}
-.search:focus{border-color:var(--orange)}
-.view{display:none}
-.view.active{display:block}
-.module-list{display:grid;gap:10px;margin-top:20px}
-.module{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:20px;padding:18px;background:var(--panel);
-  border:1px solid var(--line);border-radius:4px
-}
-.module h3{margin:0 0 5px;font:17px 'Archivo Black',sans-serif}
-.module p{margin:0;color:var(--muted);font-size:11px}
-.module span{color:var(--orange);font:10px 'DM Mono',monospace}
-.empty{
-  border:1px dashed #51463d;padding:35px;text-align:center;
-  margin-top:20px;color:var(--muted);font-size:12px;line-height:1.8
-}
-.empty strong{display:block;color:var(--cream);font:18px 'Archivo Black',sans-serif;margin-bottom:8px}
-.footer{
-  margin-top:45px;padding:18px 0;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;color:#716b64;
-  font:9px 'DM Mono',monospace;letter-spacing:1px
-}
-.mobile-menu{display:none}
-@media(max-width:950px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:650px){
-  .sidebar{display:none}
-  .topbar a{display:inline}
-  main{padding:22px 17px}
-  .hero{padding:25px;min-height:260px}
-  .hero:before{right:-210px}
-  .feature-grid{grid-template-columns:1fr}
-  .topbar{align-items:flex-start;flex-direction:column}
-  .footer{gap:10px;flex-direction:column}
-}
-
-.knowledge-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
-.knowledge-card{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:4px}
-.knowledge-meta{font:10px 'DM Mono',monospace;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
-.knowledge-card h3{font:18px 'Archivo Black',sans-serif;margin:0 0 12px;color:var(--cream)}
-.knowledge-card p{font-size:12px;line-height:1.75;color:var(--muted);margin:8px 0}
-.knowledge-card .knowledge-label{font:10px 'DM Mono',monospace;color:var(--orange);letter-spacing:1px;margin-top:18px;text-transform:uppercase}
-.knowledge-card .knowledge-application{color:var(--cream)}
-@media(min-width:850px){.knowledge-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-
-.method-card .method-steps{padding-left:20px;margin:12px 0;color:var(--cream)}
-.method-card .method-steps li{font-size:12px;line-height:1.8;margin:5px 0}
-.method-card .method-sources a{display:block;color:var(--orange);font-size:11px;overflow-wrap:anywhere;margin:6px 0}
+body{margin:0;background:var(--bg);color:var(--cream);font:14px/1.65 'DM Sans',sans-serif}
+header{border-bottom:1px solid var(--line);background:#141414;padding:18px 5% 0}
+.brand{font:19px 'Archivo Black',sans-serif}.brand span{color:var(--orange)}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+nav button,nav a,.filters button{font:inherit;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:none;padding:10px 14px}
+nav button.active{color:var(--cream);border-bottom:3px solid var(--orange)}
+nav a{color:var(--orange)}
+main{max-width:980px;margin:auto;padding:26px 5% 60px}
+h1{font:clamp(28px,5vw,44px)/1.05 'Archivo Black',sans-serif;margin:0 0 6px;text-transform:uppercase}
+h2{font:19px 'Archivo Black',sans-serif;margin:30px 0 10px;border-left:4px solid var(--orange);padding-left:10px}
+.sub{color:var(--muted);margin:0 0 14px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.filters button{border:1px solid var(--line);border-radius:20px;padding:5px 14px}
+.filters button.active{background:var(--orange);color:#111;border-color:var(--orange)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:10px 0}
+.card.done{opacity:.5}
+.row{display:flex;gap:12px;align-items:flex-start}.row>div{flex:1;min-width:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--orange);margin-top:2px;cursor:pointer}
+.tag{display:inline-block;font:10px 'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:1px 7px;margin-right:6px;color:var(--muted)}
+.tag.hot{color:#111;background:var(--orange);border-color:var(--orange)}
+.title{font-weight:700;margin:4px 0}
+.label{font:10px 'DM Mono',monospace;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-top:10px}
+details>summary{cursor:pointer;color:var(--orange);margin-top:6px}
+p{margin:5px 0;overflow-wrap:anywhere}ol,ul{margin:6px 0;padding-left:20px}
+a.src{display:block;color:var(--orange);font-size:12px;overflow-wrap:anywhere}
+blockquote{margin:4px 0 8px;padding-left:10px;border-left:2px solid var(--line);color:var(--muted);font-size:12px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--green)}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{border:1px dashed var(--line);padding:24px;text-align:center;color:var(--muted)}
+section{display:none}section.active{display:block}
 </style>
 </head>
 <body>
-<div class="layout">
-<aside class="sidebar">
-  <div class="brand">LINGUA<span>SKILL</span><small>C2 INTELLIGENCE SYSTEM</small></div>
-  <div class="nav-label">WORKSPACE</div>
-  <nav class="nav">
-    <button class="active" data-view="home"><span class="symbol">✳</span>Overview</button>
-    <a href="/treino"><span class="symbol">✎</span>Treino</a>
-    <a href="/escrita"><span class="symbol">¶</span>Writing 55 min</a>
-    <button data-view="english"><span class="symbol">◈</span>English Skills</button>
-    <button data-view="essence"><span class="symbol">✦</span>The Essence</button>
-    <button data-view="practical"><span class="symbol">↗</span>Practical Intelligence</button>
-    <button data-view="methods"><span class="symbol">?</span>Method Vault</button>
-    <button data-view="research"><span class="symbol">⌕</span>Research Vault</button>
+<header>
+  <div class="brand">LINGUA<span>SKILL</span> C2</div>
+  <nav>
+    <button data-view="como" class="active">Como Estudar</button>
+    <button data-view="oque">O Que Estudar</button>
+    <button data-view="docs">Documentos &amp; Vídeos</button>
+    <button data-view="resumos">Meus Resumos</button>
+    <a href="/treino">✎ Treino</a>
+    <a href="/escrita">¶ Writing 55 min</a>
   </nav>
-  <div class="nav-label">SYSTEM</div>
-  <nav class="nav">
-    <button data-view="sources"><span class="symbol">▤</span>Sources</button>
-  </nav>
-  <div class="sidebar-bottom">
-    <div class="status">SYSTEM STATUS<br><b>●</b> LOCAL WORKSPACE<br>VERSION 0.1 — FOUNDATION</div>
-  </div>
-</aside>
-
+</header>
 <main>
-  <div class="topbar">
-    <div class="eyebrow">INDEPENDENT LEARNING INTELLIGENCE</div>
-    <a href="/treino" style="color:#ff5a1f">✎ TREINO</a>
-    <a href="/escrita" style="color:#ff5a1f">¶ WRITING</a>
-    <div class="date" id="today"></div>
-  </div>
-
-  <section class="view active" id="home">
-    <div class="hero">
-      <div class="hero-content">
-        <span class="hero-tag">THE ROAD TO C2 // LINGUASKILL</span>
-        <h1>BUILT FOR<br><span>MASTERY.</span></h1>
-        <p>A personal intelligence system for discovering, evaluating and applying the most effective ways to develop advanced English skills.</p>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <div><h2>THE FOUR DOMAINS</h2><p>Your Linguaskill preparation areas</p></div>
-      <span class="eyebrow">01 — 04</span>
-    </div>
-    <div class="grid">
-      <article class="card" onclick="showView('english')">
-        <span class="number">01 / INPUT</span><span class="arrow">↗</span>
-        <h3>READING</h3><p>Reading comprehension, speed, inference and advanced interpretation.</p>
-      </article>
-      <article class="card" onclick="showView('english')">
-        <span class="number">02 / INPUT</span><span class="arrow">↗</span>
-        <h3>LISTENING</h3><p>Comprehension, accents, connected speech and listening strategies.</p>
-      </article>
-      <article class="card" onclick="showView('english')">
-        <span class="number">03 / LANGUAGE</span><span class="arrow">↗</span>
-        <h3>USE OF ENGLISH</h3><p>Grammar, vocabulary, collocations and lexical precision.</p>
-      </article>
-      <article class="card" onclick="showView('english')">
-        <span class="number">04 / OUTPUT</span><span class="arrow">↗</span>
-        <h3>WRITING</h3><p>Structure, coherence, accuracy, range and task achievement.</p>
-      </article>
-    </div>
-
-    <div class="section-head">
-      <div><h2>THE INTELLIGENCE CORE</h2><p>Knowledge selected for practical value</p></div>
-    </div>
-    <div class="feature-grid">
-      <article class="feature" onclick="showView('essence')" style="cursor:pointer">
-        <span class="label">01 — CURATED KNOWLEDGE</span>
-        <h3>THE ESSENCE</h3>
-        <p>Only the strongest methods, principles and discoveries. No book library, no copied lessons, no unnecessary material.</p>
-      </article>
-      <article class="feature" onclick="showView('practical')" style="cursor:pointer">
-        <span class="label">02 — REAL-WORLD APPLICATION</span>
-        <h3>MAKE IT WORK.</h3>
-        <p>Practical techniques that translate knowledge into effective study habits outside the computer.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="view" id="english">
-    <div class="section-head">
-      <div><span class="eyebrow">LINGUASKILL PREPARATION</span><h2 style="margin-top:12px">ENGLISH SKILLS</h2><p>Four domains. One objective: advanced proficiency.</p></div>
-    </div>
-    <div class="module-list">
-      <div class="module"><div><h3>Reading</h3><p>Comprehension, inference, reading efficiency and interpretation.</p></div><span>01</span></div>
-      <div class="module"><div><h3>Listening</h3><p>Listening comprehension, accent variation and speech processing.</p></div><span>02</span></div>
-      <div class="module"><div><h3>Use of English</h3><p>Grammar, vocabulary, collocations and language accuracy.</p></div><span>03</span></div>
-      <div class="module"><div><h3>Writing</h3><p>Organization, cohesion, vocabulary range and written accuracy.</p></div><span>04</span></div>
-    </div>
-    <div class="empty">Speaking is intentionally excluded from this preparation workspace.</div>
-  </section>
-
-  <section class="view" id="essence">
-    <div class="section-head"><div><span class="eyebrow">THE KNOWLEDGE FILTER</span><h2 style="margin-top:12px">THE ESSENCE</h2><p>The highest-value knowledge. Nothing unnecessary.</p></div></div>
-    <div id="essence-list" class="knowledge-list"><div class="empty">Loading selected knowledge...</div></div>
-  </section>
-
-  <section class="view" id="practical">
-    <div class="section-head"><div><span class="eyebrow">FROM KNOWLEDGE TO ACTION</span><h2 style="margin-top:12px">PRACTICAL INTELLIGENCE</h2><p>Methods that can be applied away from the screen.</p></div></div>
-    <div id="practical-list" class="knowledge-list"><div class="empty">Loading practical applications...</div></div>
-  </section>
-
-  <section class="view" id="methods">
-    <div class="section-head">
-      <div><span class="eyebrow">EVIDENCE-INFORMED STUDY SYSTEM</span>
-      <h2 style="margin-top:12px">METHOD VAULT</h2>
-      <p>Selected procedures, practical schedules and evidence limitations.</p></div>
-    </div>
-    <div id="methods-list" class="knowledge-list">
-      <div class="empty">Loading selected methods...</div>
-    </div>
-  </section>
-
-  <section class="view" id="research">
-    <div class="section-head"><div><span class="eyebrow">DISCOVERY & EVALUATION</span><h2 style="margin-top:12px">RESEARCH VAULT</h2><p>Research, evidence and high-quality discoveries.</p></div></div>
-    <input class="search" placeholder="Search research..." oninput="filterItems(this.value,'research-list')">
-    <div class="empty" id="research-list"><strong>NO RESEARCH YET.</strong>Sources will be added after evaluation and verification.</div>
-  </section>
-
-  <section class="view" id="sources">
-    <div class="section-head"><div><span class="eyebrow">SOURCE LIBRARY</span><h2 style="margin-top:12px">SOURCES</h2><p>Traceable origins for every selected discovery.</p></div></div>
-    <div class="empty"><strong>EMPTY BY DESIGN.</strong>Only reliable and relevant sources will enter this library.</div>
-  </section>
-
-  <div class="footer"><span>LINGUASKILL C2 INTELLIGENCE</span><span>LOCAL SYSTEM / VERSION 0.1</span><span>MADE FOR MASTERY.</span></div>
+  <section id="como" class="active"></section>
+  <section id="oque"></section>
+  <section id="docs"></section>
+  <section id="resumos"></section>
 </main>
-</div>
 <script>
-const buttons=document.querySelectorAll('.nav button');
-function showView(id){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  const target=document.getElementById(id);
-  if(target)target.classList.add('active');
-  buttons.forEach(b=>b.classList.toggle('active',b.dataset.view===id));
-  window.scrollTo({top:0,behavior:'smooth'});
+const SKILL = {reading:"Reading e Lacunas", listening:"Listening", writing:"Writing", general:"Geral"};
+const BLOCKS = {manha:"Manhã", tarde:"Tarde", noite:"Noite"};
+
+function el(tag, cls, text){
+  const node = document.createElement(tag);
+  if(cls) node.className = cls;
+  if(text !== undefined && text !== null) node.textContent = text;
+  return node;
 }
-buttons.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-document.getElementById('today').textContent=
-  new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
-function filterItems(value,id){
-  const element=document.getElementById(id);
-  element.style.opacity=value.trim()?'.55':'1';
-}
-
-
-
-async function loadMethods(){
-  const container = document.getElementById("methods-list");
-
-  function make(tag, cls, value){
-    const el = document.createElement(tag);
-    if(cls) el.className = cls;
-    if(value !== undefined) el.textContent = value;
-    return el;
-  }
-
+function add(parent, ...children){ children.filter(Boolean).forEach(c => parent.appendChild(c)); return parent; }
+// só aceita links http e https; o resto vira texto
+function link(url, text){
   try{
-    const response = await fetch("/api/methods");
-    if(!response.ok) throw new Error("HTTP " + response.status);
-    const methods = await response.json();
-    container.replaceChildren();
+    const parsed = new URL(url);
+    if(!["http:","https:"].includes(parsed.protocol)) throw 0;
+    const a = el("a","src",text || url);
+    a.href = parsed.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  }catch(e){ return el("p","",text || url); }
+}
+function field(box, label, value){ if(value) add(box, el("div","label",label), el("p","",value)); }
+function list(tag, items){ const l = el(tag); items.forEach(i => l.appendChild(el("li","",i))); return l; }
+function fold(title){ const d = el("details"); d.appendChild(el("summary","",title)); return d; }
 
-    if(!methods.length){
-      container.appendChild(make("div","empty","No active methods."));
-      return;
-    }
-
-    methods.forEach(method => {
-      const card = make("article","knowledge-card method-card");
-      card.appendChild(make("div","knowledge-meta",
-        (method.category || "method").replace(/_/g," ") + " / priority " + method.priority));
-      card.appendChild(make("h3","",method.title));
-
-      card.appendChild(make("div","knowledge-label","Objective"));
-      card.appendChild(make("p","",method.objective));
-
-      card.appendChild(make("div","knowledge-label","Procedure"));
-      const steps = make("ol","method-steps");
-      (method.procedure || "").split(/\n/).forEach(line => {
-        const clean = line.replace(/^\s*\d+\.\s*/,"").trim();
-        if(clean) steps.appendChild(make("li","",clean));
-      });
-      card.appendChild(steps);
-
-      [["Frequency",method.frequency],["Materials",method.materials],
-       ["Evidence and limitations",method.evidence_summary]].forEach(([label,value]) => {
-        card.appendChild(make("div","knowledge-label",label));
-        card.appendChild(make("p","",value || "Not specified."));
-      });
-
-      const urls = (method.source_refs || "").split(/\n/).filter(Boolean);
-      if(urls.length){
-        card.appendChild(make("div","knowledge-label","Sources"));
-        const list = make("div","method-sources");
-        urls.forEach(url => {
-          try{
-            const parsed = new URL(url);
-            if(!["https:","http:"].includes(parsed.protocol)) return;
-            const link = make("a","",url);
-            link.href = parsed.href;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            list.appendChild(link);
-          }catch(e){}
-        });
-        card.appendChild(list);
-      }
-      container.appendChild(card);
-    });
-  }catch(error){
-    container.textContent = "Could not load methods. Check the local server and API.";
-    console.error(error);
-  }
+function methodBody(m){
+  const box = fold("Como fazer e por quê");
+  field(box, "Objetivo", m.objective);
+  add(box, el("div","label","Passo a passo"),
+      list("ol", m.procedure.split("\n").map(s => s.replace(/^\d+\.\s*/,"")).filter(Boolean)));
+  field(box, "Material", m.materials);
+  field(box, "Por que funciona, segundo a fonte", m.why);
+  field(box, "Quem relatou", m.who);
+  field(box, "Parte da prova", m.exam_part);
+  field(box, "Como medir", m.measure);
+  field(box, "Pesquisa ou examinador", m.evidence_summary);
+  add(box, el("div","label","Fontes"));
+  m.source_refs.split("\n").filter(Boolean).forEach(u => box.appendChild(link(u)));
+  return box;
+}
+function methodTags(m){
+  return add(el("div"), el("span","tag" + (m.tier === "SSS" ? " hot" : ""), m.tier),
+             el("span","tag",SKILL[m.skill] || m.skill), el("span","tag",m.origin));
 }
 
-async function loadKnowledge(){
-  const essence = document.getElementById("essence-list");
-  const practical = document.getElementById("practical-list");
-
-  function element(tag, className, value){
-    const node = document.createElement(tag);
-    if(className) node.className = className;
-    if(value !== undefined) node.textContent = value;
-    return node;
+// filtros por habilidade
+function filtered(section, items, skillsOf, draw){
+  const bar = el("div","filters"), out = el("div");
+  [["","Todos"],["writing","Writing"],["reading","Reading e Lacunas"],["listening","Listening"]]
+  .forEach(([key,label],i) => {
+    const b = el("button", i ? "" : "active", label);
+    b.onclick = () => {
+      bar.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+      show(key);
+    };
+    bar.appendChild(b);
+  });
+  function show(key){
+    out.replaceChildren();
+    const chosen = items.filter(i => !key || skillsOf(i).includes(key));
+    if(!chosen.length) out.appendChild(el("div","empty","Nada aqui ainda."));
+    chosen.forEach(i => out.appendChild(draw(i)));
   }
+  add(section, bar, out);
+  show("");
+}
 
-  function card(item, mode){
-    const article = element("article", "knowledge-card");
-    article.appendChild(element(
-      "div", "knowledge-meta",
-      `${item.category || "knowledge"} / priority ${item.priority}`
-    ));
-    article.appendChild(element("h3", "", item.title || "Untitled"));
+async function get(path){
+  const response = await fetch(path);
+  if(!response.ok) throw new Error("HTTP " + response.status);
+  return response.json();
+}
 
-    if(mode === "essence"){
-      article.appendChild(element("p", "", item.summary || ""));
-      article.appendChild(element("div", "knowledge-label", "Evidence"));
-      article.appendChild(element("p", "", item.evidence || "Not specified."));
-      article.appendChild(element("div", "knowledge-label", "Limitations"));
-      article.appendChild(element("p", "", item.limitations || "Not specified."));
-    }else{
-      article.appendChild(element("div", "knowledge-label", "Practical application"));
-      article.appendChild(element(
-        "p", "knowledge-application",
-        item.practical_application || "No application recorded."
-      ));
-      if(item.limitations){
-        article.appendChild(element("div", "knowledge-label", "Keep in mind"));
-        article.appendChild(element("p", "", item.limitations));
-      }
-    }
-    return article;
+function drawToday(data){
+  const root = document.getElementById("como");
+  const byId = new Map(data.methods.map(m => [m.id, m]));
+  add(root, el("h1","", "Estudar hoje"), el("p","sub",
+      new Date(data.date + "T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}) +
+      (data.phase === "linguaskill" ? " · faltam " + data.days_left + " dias para o Linguaskill" : " · fase CPE")));
+  const progress = el("p","sub"), bar = el("div","bar"), fill = el("i");
+  bar.appendChild(fill);
+  add(root, progress, bar);
+  function update(){
+    const total = data.items.reduce((s,i) => s + i.minutes, 0);
+    const done = data.items.filter(i => i.done).reduce((s,i) => s + i.minutes, 0);
+    progress.textContent = done + " de " + total + " minutos feitos";
+    fill.style.width = (total ? 100 * done / total : 0) + "%";
   }
-
-  try{
-    const response = await fetch("/api/knowledge");
-    if(!response.ok) throw new Error(`API error: ${response.status}`);
-    const items = await response.json();
-
-    essence.replaceChildren();
-    practical.replaceChildren();
-
-    if(!items.length){
-      essence.appendChild(element("div","empty","No approved knowledge available."));
-      practical.appendChild(element("div","empty","No practical applications available."));
-      return;
-    }
-
+  if(!data.items.length) root.appendChild(el("div","empty","Sem rotina gravada para hoje."));
+  Object.entries(BLOCKS).forEach(([block,name]) => {
+    const items = data.items.filter(i => i.block === block);
+    if(!items.length) return;
+    root.appendChild(el("h2","", name + " · " + items.reduce((s,i) => s + i.minutes, 0) + " min"));
     items.forEach(item => {
-      essence.appendChild(card(item, "essence"));
-      practical.appendChild(card(item, "practical"));
+      const m = byId.get(item.method_id);
+      if(!m) return;
+      const card = el("div","card" + (item.done ? " done" : ""));
+      const check = el("input"); check.type = "checkbox"; check.checked = !!item.done;
+      check.setAttribute("aria-label", "Feito: " + m.title);
+      check.onchange = async () => {
+        const response = await fetch("/api/hoje/check", {method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({id:item.id, done:check.checked})});
+        if(!response.ok){ check.checked = !check.checked; return; }
+        item.done = check.checked;
+        card.classList.toggle("done", check.checked);
+        update();
+      };
+      const body = add(el("div"), methodTags(m), el("p","title", item.minutes + " min · " + m.title),
+                       el("p","",item.note), methodBody(m));
+      add(card, add(el("div","row"), check, body));
+      root.appendChild(card);
     });
-  }catch(error){
-    essence.textContent = "Could not load knowledge. Check whether the local server is running.";
-    practical.textContent = "Could not load practical applications. Check whether the local server is running.";
-    console.error(error);
+  });
+  update();
+  const used = new Set(data.items.map(i => i.method_id));
+  const others = data.methods.filter(m => !used.has(m.id));
+  if(others.length){
+    const more = fold("Outros achados (" + others.length + ")");
+    others.forEach(m => more.appendChild(add(el("div","card"), methodTags(m), el("p","title",m.title), methodBody(m))));
+    root.appendChild(add(el("div","card"), more));
   }
 }
 
-loadKnowledge();
-loadMethods();
+function drawCurriculum(items){
+  const root = document.getElementById("oque");
+  add(root, el("h1","","O que estudar"),
+      el("p","sub","Rótulo: oficial (Cambridge), terceiros ou inferência (leitura da IA além das fontes)."));
+  filtered(root, items, i => [i.skill], item => {
+    const card = el("div","card");
+    add(card, add(el("div"), el("span","tag" + (item.label === "oficial" ? " hot" : ""), item.label),
+        el("span","tag",SKILL[item.skill]),
+        el("span","tag", item.exam === "both" ? "linguaskill + cpe" : item.exam)),
+        el("p","title",item.topic));
+    if(!item.found) return add(card, el("p","sub",item.explanation));
+    const more = fold("Abrir");
+    add(more, el("p","",item.explanation));
+    if(item.examples.length){
+      add(more, el("div","label","Exemplos"),
+          list("ul", item.examples.map(e => e.en + (e.created ? "  (criado pela IA)" : "  (da fonte)"))));
+    }
+    field(more, "Erro comum", item.common_error);
+    add(more, el("div","label","Fontes"));
+    item.sources.forEach(s => add(more, link(s.url, s.title), el("blockquote","",s.quote)));
+    return add(card, more);
+  });
+}
 
+function drawSources(items){
+  const root = document.getElementById("docs");
+  const kinds = {web:"página", pdf:"PDF", youtube:"vídeo"};
+  add(root, el("h1","","Documentos & vídeos"), el("p","sub",
+      items.length + " fontes. Os vídeos não foram assistidos: veja em cada item o que foi lido."));
+  filtered(root, items, i => (i.skill || "").split(" "), item => add(el("div","card"),
+      add(el("div"), el("span","tag",kinds[item.kind] || item.kind), el("span","tag","lido: " + item.read_as)),
+      link(item.url, item.title), item.author ? el("p","sub",item.author) : null,
+      el("p","",item.summary)));
+}
+
+function drawNotes(items){
+  const root = document.getElementById("resumos");
+  add(root, el("h1","","Meus resumos"), el("p","sub",
+      "Salve .txt ou .md em Meus_Resumos/Writing, Reading ou Listening e rode: python Automation/import_resumos.py"));
+  filtered(root, items, i => [i.skill], note => {
+    const more = fold("Ler");
+    more.appendChild(el("div","pre",note.content));
+    return add(el("div","card"), add(el("div"), el("span","tag",SKILL[note.skill])),
+               el("p","title",note.title), more);
+  });
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === b.dataset.view));
+});
+
+[["/api/hoje",drawToday,"como"],["/api/curriculo",drawCurriculum,"oque"],
+ ["/api/fontes",drawSources,"docs"],["/api/resumos",drawNotes,"resumos"]]
+.forEach(([path,draw,id]) => get(path).then(draw).catch(error => {
+  document.getElementById(id).appendChild(el("div","empty","Não foi possível carregar. O servidor está ligado?"));
+  console.error(error);
+}));
 </script>
 </body>
 </html>

@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
-from Engine import training
+from Engine import study, training
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "Database" / "knowledge.db"
@@ -14,6 +14,10 @@ DB_PATH = BASE_DIR / "Database" / "knowledge.db"
 TRAINING_GET = {
     "/api/train/next": training.next_item,
     "/api/writing/history": training.writing_history,
+    "/api/hoje": study.today,
+    "/api/curriculo": study.curriculum,
+    "/api/fontes": study.sources,
+    "/api/resumos": study.notes,
 }
 TRAINING_POST = {
     "/api/train/items": training.add_item,
@@ -21,6 +25,7 @@ TRAINING_POST = {
     "/api/train/error": training.set_error_type,
     "/api/train/review": training.mark_reviewed,
     "/api/writing/save": training.save_writing,
+    "/api/hoje/check": study.check,
 }
 
 # Só estes arquivos podem ser entregues pelo servidor.
@@ -118,6 +123,9 @@ class Handler(BaseHTTPRequestHandler):
 
             except sqlite3.Error as error:
                 return self.send_json({"error": str(error)}, 500)
+
+        if path == "/favicon.ico":
+            return self.send_body(b"", "image/x-icon", 204)
 
         page = PAGES.get(path)
         if page is None:

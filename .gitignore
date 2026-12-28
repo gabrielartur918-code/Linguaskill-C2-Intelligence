@@ -25,3 +25,8 @@ Backups/
 # copias antigas de codigo
 *_pre_*
 *before_rebuild*
+
+# pesquisa profunda e material pessoal
+Automation/cache/
+Meus_Resumos/
+Fontes_Videos/

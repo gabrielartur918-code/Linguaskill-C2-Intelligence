@@ -187,6 +187,16 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 - Cópia antes: `Backups/knowledge_pre_youtube_20261228_104835.db`.
 - Depois, incluídos a pedido 2 vídeos de Writing (essay e correção): 23 `selected`, 333 fontes. Cópia antes: `Backups/knowledge_pre_2videos_20261228_110349.db`.
 
+**Pesquisa profunda e tela nova (28/12)**
+
+- `Automation/deep_c2_mastery.py` + `deep_c2_store.py`: 817 fontes coletadas, 812 métodos brutos, 28 ativos (9 SSS, 14 SS, 5 S). Os 11 antigos estão `archived`.
+- Tabelas novas: `method_details`, `routine_blocks`, `routine_log`, `c2_curriculum`, `deep_sources`. `my_notes` é criada no primeiro import.
+- Tela com 4 abas (`Engine/study.py`). Tela antiga em `_arquivo/`. API e abas testadas numa cópia: sem erro de console.
+- Feito à mão, fora do script, e só existe no banco: os 12 itens de currículo de Listening e as correções da conferência (31 apoios removidos; 4 itens de currículo e 1 passo ajustados).
+- Conferência por amostra (22 itens): 14 ok, 6 parciais, 2 errados. O restante do currículo e dos passos não foi conferido.
+- 6 links dão 404 e 102 dão 403 (não confirmados), de 440.
+- Gasto registrado: US$ 3,31 (Tavily a preço cheio 1,43). Duas chamadas interrompidas não entraram na conta.
+
 \## Decisões
 
 \- 27/12/2026: Writing volta ao escopo. Foco em treino antes de mais pesquisa.
@@ -195,11 +205,13 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 
 - 28/12/2026: ativados os métodos 6, 7, 11, 15, 16 e 17.
 
+\- 28/12/2026: a pedido de Gabriel, pesquisa ampla e tela nova (contraria o veto a coleta em massa e redesenho). Alvo: Linguaskill 1/fev e depois o CPE; estudo 7 dias por semana, dia inteiro.
+
 
 
 \## Próximo passo
 
-Gabriel olhar o `YOUTUBE_C2_ELITE.md`. Pendentes, sem edição ainda: ajuste de `Interface/index.html` (tirar "Use of English", filtrar métodos por módulo) e mostrar os vídeos `selected` na aba de fontes.
+Gabriel usar a aba "Como Estudar" por uma semana e anotar o que não serve. Só ajustar depois disso. Treino (Fase 2) continua sem sessão completa registrada.
 
 
 \## Ao encerrar cada sessão
