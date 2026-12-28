@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Estudos · Linguaskill C2</title>
+<style>
+  :root {
+    --bg: #f8f4ec;
+    --panel: #fffdf8;
+    --ink: #2d2a24;
+    --muted: #6e665a;
+    --line: #e4dccb;
+    --accent: #7d5e32;
+    --accent-soft: #efe5d0;
+    --chip: #f1ebdd;
+    --focus: #1d4ed8;
+    --warn: #8a5a14;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 48px; }
+  h1 { font-size: 1.45rem; margin: 4px 0 14px; font-weight: 650; }
+  h2 { font-size: 1.25rem; margin: 6px 0 8px; line-height: 1.3; }
+  h3 { font-size: 1.02rem; margin: 0 0 6px; line-height: 1.35; }
+  p { margin: 0 0 8px; }
+  button, input { font: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* Abas principais */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab {
+    background: transparent; border: 1px solid var(--line); color: var(--muted);
+    padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 44px;
+  }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Filtros e busca */
+  .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button {
+    background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 40px;
+  }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+  .search { display: flex; gap: 6px; flex: 1 1 260px; max-width: 420px; }
+  .search input {
+    flex: 1; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--panel); min-height: 40px;
+  }
+  .search button {
+    background: transparent; border: 1px solid var(--line); border-radius: 10px;
+    padding: 0 12px; cursor: pointer; color: var(--muted);
+  }
+  .count { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+
+  /* Layout: lista + modo foco */
+  .layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 960px) {
+    .layout.has-focus { grid-template-columns: minmax(300px, 0.9fr) 1.6fr; align-items: start; }
+  }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .layout.has-focus .grid { grid-template-columns: 1fr; }
+
+  .card {
+    text-align: left; background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px; cursor: pointer; color: inherit;
+    display: flex; flex-direction: column; gap: 10px; min-height: 96px;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card[aria-current="true"] { border-color: var(--accent); background: #fbf7ee; }
+  .badge {
+    display: inline-block; font-size: 0.86rem; background: var(--chip); color: var(--ink);
+    padding: 4px 10px; border-radius: 8px; align-self: flex-start;
+  }
+  .badge.missing { color: var(--warn); font-style: italic; }
+  .chip {
+    display: inline-block; align-self: flex-start; font-size: 0.82rem; color: var(--muted);
+    border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; margin-right: 6px;
+  }
+
+  /* Modo foco */
+  .focus {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; position: relative;
+  }
+  .back {
+    background: transparent; border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 14px; cursor: pointer; color: var(--ink); margin-bottom: 14px; min-height: 40px;
+  }
+  .block { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 18px; }
+  .block h4 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); }
+  .muted { color: var(--muted); }
+  .missing-note { color: var(--warn); font-style: italic; }
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 0; }
+  ol.steps li {
+    counter-increment: s; position: relative; padding: 10px 12px 10px 48px;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 8px;
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 12px; top: 10px; width: 26px; height: 26px;
+    border-radius: 50%; background: var(--accent-soft); text-align: center; line-height: 26px;
+    font-weight: 650; font-size: 0.9rem;
+  }
+  ul.plain { padding-left: 20px; margin: 0; }
+  ul.plain li { margin-bottom: 6px; }
+
+  .before-after { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .before-after { grid-template-columns: 1fr; } }
+  .ba { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fff; }
+  .ba h5 { margin: 0 0 6px; font-size: 0.95rem; }
+  .ba.after { border-color: var(--accent); background: #fbf7ee; }
+
+  .check { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+  .check input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--accent); flex: none; }
+  .check label { cursor: pointer; }
+  .check.done label { color: var(--muted); text-decoration: line-through; }
+
+  .ref { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; }
+  .ref .rule { margin: 8px 0; }
+  .ref .label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 10px; }
+  .ref ul { margin: 4px 0 0; padding-left: 20px; }
+  .ref ul li { margin-bottom: 4px; }
+  .notice { font-size: 0.9rem; color: var(--muted); margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 36px 12px; border: 1px dashed var(--line); border-radius: var(--radius); }
+  .empty button { margin-top: 10px; }
+  .hidden { display: none !important; }
+  .error { color: #8a1c1c; background: #fdeeee; border: 1px solid #f0c4c4; padding: 12px; border-radius: 10px; }
+
+  /* Em telas pequenas, o modo foco ocupa a tela no lugar da lista */
+  @media (max-width: 959px) {
+    .layout.has-focus .list-col { display: none; }
+  }
+  @media (min-width: 960px) {
+    .layout.has-focus .focus { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Painel de Estudos · Linguaskill C2</h1>
+
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button class="tab" role="tab" id="tab-metodos" aria-controls="view" aria-selected="true" data-tab="metodos">🎯 Roteiro de Treino (Métodos)</button>
+    <button class="tab" role="tab" id="tab-referencias" aria-controls="view" aria-selected="false" data-tab="referencias">📚 Guia de Consulta (Regras &amp; Exemplos)</button>
+  </nav>
+
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Filtrar por habilidade" id="filters">
+      <button type="button" data-skill="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-skill="vocabulario" aria-pressed="false">Vocabulário</button>
+      <button type="button" data-skill="reading" aria-pressed="false">Reading</button>
+      <button type="button" data-skill="listening" aria-pressed="false">Listening</button>
+      <button type="button" data-skill="writing" aria-pressed="false">Writing</button>
+    </div>
+    <form class="search" role="search" onsubmit="return false;">
+      <label class="hidden" for="busca">Buscar</label>
+      <input id="busca" type="search" placeholder="Buscar por título ou objetivo" autocomplete="off">
+      <button type="button" id="limpar" title="Limpar busca">Limpar</button>
+    </form>
+  </div>
+
+  <div class="count" id="count" aria-live="polite"></div>
+  <div id="status"></div>
+
+  <div class="layout" id="layout">
+    <section class="list-col" id="list-col" aria-label="Lista">
+      <div class="grid" id="view"></div>
+    </section>
+    <section class="focus hidden" id="focus" aria-label="Detalhe" tabindex="-1"></section>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ----- Estado -----
+  const state = { tab: "metodos", skill: "todos", query: "", selectedId: null, data: null, hiddenSpeaking: 0 };
+  const checks = {}; // marcações de autocorreção, só na sessão (não gravadas no JSON)
+  const MISSING = "Não informado no arquivo";
+  const PROVA = { cpe: "CPE", linguaskill: "Linguaskill", both: "CPE e Linguaskill" };
+
+  // ----- Utilidades -----
+  function norm(s) {
+    return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      if (k === "class") node.className = attrs[k];
+      else if (k === "text") node.textContent = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(c => { if (c != null) node.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return node;
+  }
+  function skillKey(categoria) {
+    const c = norm(categoria);
+    if (c.startsWith("vocab")) return "vocabulario";
+    if (c.startsWith("reading")) return "reading";
+    if (c.startsWith("listening")) return "listening";
+    if (c.startsWith("writing")) return "writing";
+    return c;
+  }
+  function labelCategoria(categoria) {
+    const k = skillKey(categoria);
+    return { vocabulario: "Vocabulário", reading: "Reading", listening: "Listening", writing: "Writing" }[k] || categoria;
+  }
+  function hasSpeaking(item) {
+    return /speaking/i.test(JSON.stringify(item));
+  }
+  function textOrMissing(v) {
+    return (v === undefined || v === null || String(v).trim() === "") ? null : String(v);
+  }
+
+  // ----- Carregamento: somente dados-estudo.json -----
+  async function load() {
+    const status = document.getElementById("status");
+    try {
+      const res = await fetch("/api/estudo", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const raw = await res.json();
+      if (!raw || !Array.isArray(raw.metodos) || !Array.isArray(raw.conteudo_de_referencia)) {
+        throw new Error("dados-estudo.json não tem 'metodos' e/ou 'conteudo_de_referencia'.");
+      }
+      // Speaking não pode aparecer na interface: itens que o citem ficam ocultos e são contados.
+      const metodos = raw.metodos.filter(i => !hasSpeaking(i));
+      const referencias = raw.conteudo_de_referencia.filter(i => !hasSpeaking(i));
+      state.hiddenSpeaking = (raw.metodos.length - metodos.length) + (raw.conteudo_de_referencia.length - referencias.length);
+      state.data = { metodos, referencias };
+      status.textContent = "";
+      render();
+    } catch (err) {
+      status.innerHTML = "";
+      status.appendChild(el("div", { class: "error", text: "Não foi possível carregar o dados-estudo.json: " + err.message }));
+    }
+  }
+
+  // ----- Filtro e busca -----
+  function visibleItems() {
+    const base = state.tab === "metodos" ? state.data.metodos : state.data.referencias;
+    const q = norm(state.query);
+    return base.filter(item => {
+      if (state.skill !== "todos" && skillKey(item.categoria) !== state.skill) return false;
+      if (!q) return true;
+      return norm(item.titulo).includes(q) || norm(item.o_que_estudar).includes(q);
+    });
+  }
+
+  // ----- Render principal -----
+  function render() {
+    if (!state.data) return;
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === state.tab)));
+    document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.skill === state.skill)));
+
+    const items = visibleItems();
+    const view = document.getElementById("view");
+    view.innerHTML = "";
+    view.className = state.tab === "metodos" ? "grid" : "";
+
+    const total = state.tab === "metodos" ? state.data.metodos.length : state.data.referencias.length;
+    document.getElementById("count").textContent = items.length + " de " + total + " itens";
+
+    if (items.length === 0) {
+      const btn = el("button", { type: "button", class: "tab", text: "Limpar busca e filtros" });
+      btn.addEventListener("click", () => { state.query = ""; document.getElementById("busca").value = ""; state.skill = "todos"; render(); });
+      view.appendChild(el("div", { class: "empty" }, [
+        el("p", { text: "Nenhum item encontrado com esta busca e este filtro." }), btn
+      ]));
+    } else if (state.tab === "metodos") {
+      items.forEach(m => view.appendChild(methodCard(m)));
+    } else {
+      items.forEach(r => view.appendChild(referenceCard(r)));
+    }
+
+    if (state.hiddenSpeaking > 0) {
+      view.appendChild(el("p", { class: "notice", text: state.hiddenSpeaking + " item(ns) oculto(s) por não atender às regras de exibição deste painel." }));
+    }
+
+    renderFocus();
+  }
+
+  // ----- Cartões de método (compactos) -----
+  function methodCard(m) {
+    const quando = textOrMissing(m.quando_fazer);
+    const selected = String(m.id) === String(state.selectedId);
+    const card = el("button", { type: "button", class: "card", "aria-current": String(selected) }, [
+      el("span", { class: "chip", text: labelCategoria(m.categoria) }),
+      el("h3", { text: m.titulo }),
+      el("span", { class: "badge" + (quando ? "" : " missing"), text: "Quando fazer: " + (quando || MISSING) }),
+    ]);
+    card.addEventListener("click", () => { state.selectedId = m.id; render(); document.getElementById("focus").focus(); });
+    return card;
+  }
+
+  // ----- Modo foco: método -----
+  function renderFocus() {
+    const focus = document.getElementById("focus");
+    const layout = document.getElementById("layout");
+    const item = state.tab === "metodos" && state.selectedId != null
+      ? state.data.metodos.find(m => String(m.id) === String(state.selectedId)) : null;
+
+    if (!item) {
+      focus.classList.add("hidden");
+      layout.classList.remove("has-focus");
+      return;
+    }
+    layout.classList.add("has-focus");
+    focus.classList.remove("hidden");
+    focus.innerHTML = "";
+
+    const back = el("button", { type: "button", class: "back", text: "← Voltar à lista" });
+    back.addEventListener("click", () => { state.selectedId = null; render(); });
+    focus.appendChild(back);
+
+    focus.appendChild(el("span", { class: "chip", text: labelCategoria(item.categoria) }));
+    if (item.nivel_prioridade) focus.appendChild(el("span", { class: "chip", text: "Prioridade " + item.nivel_prioridade }));
+    focus.appendChild(el("h2", { text: item.titulo }));
+    if (textOrMissing(item.o_que_estudar)) focus.appendChild(el("p", { class: "muted", text: item.o_que_estudar }));
+
+    // Bloco 1 — Quando fazer & Na sua mesa
+    const quando = textOrMissing(item.quando_fazer);
+    const materiais = Array.isArray(item.materiais) ? item.materiais.filter(Boolean) : [];
+    const b1 = el("section", { class: "block" }, [el("h4", { text: "📅 Quando fazer & 📌 Na sua mesa" })]);
+    b1.appendChild(el("p", {}, [el("strong", { text: "Quando: " }), quando ? quando : el("span", { class: "missing-note", text: MISSING })]));
+    if (item.tempo_minutos) b1.appendChild(el("p", {}, [el("strong", { text: "Tempo: " }), item.tempo_minutos + " min"]));
+    if (textOrMissing(item.parte_da_prova)) b1.appendChild(el("p", {}, [el("strong", { text: "Parte da prova: " }), item.parte_da_prova]));
+    b1.appendChild(el("p", { class: "label", text: "Materiais" }));
+    if (materiais.length) {
+      b1.appendChild(el("ul", { class: "plain" }, materiais.map(x => el("li", { text: x }))));
+    } else {
+      b1.appendChild(el("p", { class: "missing-note", text: MISSING }));
+    }
+    if (textOrMissing(item.observacao)) b1.appendChild(el("p", { class: "muted", text: "Obs.: " + item.observacao }));
+    focus.appendChild(b1);
+
+    // Bloco 2 — Como fazer no papel
+    const passos = Array.isArray(item.como_estudar) ? item.como_estudar.filter(p => textOrMissing(p)) : [];
+    const b2 = el("section", { class: "block" }, [el("h4", { text: "✍️ Como fazer no papel" })]);
+    if (passos.length) {
+      b2.appendChild(el("ol", { class: "steps" }, passos.map(p => el("li", { text: p }))));
+    } else {
+      b2.appendChild(el("p", { class: "missing-note", text: MISSING }));
+    }
+    if (textOrMissing(item.como_medir_progresso)) {
+      b2.appendChild(el("p", {}, [el("strong", { text: "Como saber que avançou: " }), item.como_medir_progresso]));
+    }
+    focus.appendChild(b2);
+
+    // Bloco 3 — Exemplo Antes/Depois (só se o JSON trouxer os dois lados)
+    const b3 = el("section", { class: "block" }, [el("h4", { text: "💡 Exemplo real no caderno" })]);
+    if (textOrMissing(item.antes) && textOrMissing(item.depois)) {
+      b3.appendChild(el("div", { class: "before-after" }, [
+        el("div", { class: "ba" }, [el("h5", { text: "Antes" }), el("p", { text: item.antes })]),
+        el("div", { class: "ba after" }, [el("h5", { text: "Depois" }), el("p", { text: item.depois })]),
+      ]));
+    } else {
+      b3.appendChild(el("p", { class: "missing-note", text: MISSING }));
+    }
+    focus.appendChild(b3);
+
+    // Bloco 4 — Checklist de autocorreção (interativo, sem pontuação; só na sessão)
+    const b4 = el("section", { class: "block" }, [el("h4", { text: "✅ Checklist de Autocorreção" })]);
+    const checklist = Array.isArray(item.checklist) ? item.checklist.filter(c => textOrMissing(c)) : [];
+    if (checklist.length) {
+      const key = String(item.id);
+      checks[key] = checks[key] || {};
+      checklist.forEach((texto, i) => {
+        const id = "chk-" + key + "-" + i;
+        const cb = el("input", { type: "checkbox", id: id });
+        cb.checked = !!checks[key][i];
+        const row = el("div", { class: "check" + (cb.checked ? " done" : "") }, [cb, el("label", { for: id, text: texto })]);
+        cb.addEventListener("change", () => {
+          checks[key][i] = cb.checked;
+          row.classList.toggle("done", cb.checked);
+        });
+        b4.appendChild(row);
+      });
+    } else {
+      b4.appendChild(el("p", { class: "missing-note", text: "Checklist não disponível neste método" }));
+    }
+    focus.appendChild(b4);
+
+    focus.scrollTop = 0;
+  }
+
+  // ----- Guia de consulta: referências -----
+  function referenceCard(r) {
+    const wrap = el("article", { class: "ref" }, [
+      el("span", { class: "chip", text: labelCategoria(r.categoria) }),
+      r.prova ? el("span", { class: "chip", text: PROVA[r.prova] || r.prova }) : null,
+      el("h3", { text: r.titulo }),
+    ]);
+    wrap.appendChild(el("div", { class: "label", text: "Regra" }));
+    wrap.appendChild(el("p", { class: "rule", text: textOrMissing(r.o_que_estudar) || MISSING }));
+
+    wrap.appendChild(el("div", { class: "label", text: "Exemplos" }));
+    const ex = Array.isArray(r.exemplos) ? r.exemplos.filter(textOrMissing) : [];
+    if (ex.length) wrap.appendChild(el("ul", {}, ex.map(e => el("li", { text: e }))));
+    else wrap.appendChild(el("p", { class: "missing-note", text: MISSING }));
+
+    if (textOrMissing(r.erro_comum)) {
+      wrap.appendChild(el("div", { class: "label", text: "Erro comum" }));
+      wrap.appendChild(el("p", { text: r.erro_comum }));
+    }
+    if (r.verificado_no_texto_fonte === false) {
+      wrap.appendChild(el("p", { class: "muted", text: "Não verificado no texto da fonte." }));
+    }
+    return wrap;
+  }
+
+  // ----- Eventos -----
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+    state.tab = t.dataset.tab; state.selectedId = null; render();
+  }));
+  document.querySelectorAll("#filters button").forEach(b => b.addEventListener("click", () => {
+    state.skill = b.dataset.skill; render();
+  }));
+  const busca = document.getElementById("busca");
+  busca.addEventListener("input", () => { state.query = busca.value; render(); });
+  document.getElementById("limpar").addEventListener("click", () => { busca.value = ""; state.query = ""; render(); busca.focus(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && state.selectedId != null) { state.selectedId = null; render(); }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

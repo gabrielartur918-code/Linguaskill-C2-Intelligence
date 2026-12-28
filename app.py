@@ -29,8 +29,10 @@ TRAINING_POST = {
 }
 
 # Só estes arquivos podem ser entregues pelo servidor.
+ESTUDO_PATH = BASE_DIR / "dados-estudo.json"
+
 PAGES = {
-    "/": BASE_DIR / "Interface" / "index.html",
+    "/": BASE_DIR / "Interface" / "painel.html",
     "/Interface/index.html": BASE_DIR / "Interface" / "index.html",
     "/treino": BASE_DIR / "Interface" / "treino.html",
     "/escrita": BASE_DIR / "Interface" / "escrita.html",
@@ -70,6 +72,14 @@ class Handler(BaseHTTPRequestHandler):
                 with closing(sqlite3.connect(DB_PATH)) as conn, conn:
                     return self.send_json(TRAINING_GET[path](conn))
             except sqlite3.Error as error:
+                return self.send_json({"error": str(error)}, 500)
+
+        if path == "/api/estudo":
+            # Somente leitura: entrega exatamente dados-estudo.json.
+            try:
+                data = json.loads(ESTUDO_PATH.read_text(encoding="utf-8"))
+                return self.send_json(data)
+            except (OSError, json.JSONDecodeError) as error:
                 return self.send_json({"error": str(error)}, 500)
 
         if path.startswith("/api/"):
