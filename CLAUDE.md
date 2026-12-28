@@ -179,6 +179,13 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 - Os antigos 1 e 3 têm categoria `vocabulary` e `use_of_english`. Falta conferir se os trechos sustentam cada método.
 - Cópia antes da ativação: `Backups/knowledge_pre_ativacao_20261228_104127.db`.
 
+**Vídeos do YouTube (28/12)**
+
+- `Automation/youtube_turbo.py --completo`: 11 buscas, 320 vídeos analisados, 39 aprovados pelo Haiku, 21 no guia `YOUTUBE_C2_ELITE.md` (11 Reading, 3 Listening, 7 Writing). 37 s, US$ 0,0755 pela tabela de preços.
+- No banco: 19 fontes novas e 2 atualizadas, com `selection_status='selected'` (total 331). Integridade ok.
+- Ninguém assistiu aos vídeos: a triagem usou só título, canal, descrição e visualizações. Listening ficou fraco.
+- Cópia antes: `Backups/knowledge_pre_youtube_20261228_104835.db`.
+
 \## Decisões
 
 \- 27/12/2026: Writing volta ao escopo. Foco em treino antes de mais pesquisa.
@@ -191,7 +198,7 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 
 \## Próximo passo
 
-Aprovar o plano de: (1) ajuste de `Interface/index.html` (tirar "Use of English", filtrar métodos por Writing, Reading e Listening) e (2) busca curada de vídeos do YouTube com Haiku, mostrada na aba de fontes. Nada disso foi editado ainda.
+Gabriel olhar o `YOUTUBE_C2_ELITE.md`. Pendentes, sem edição ainda: ajuste de `Interface/index.html` (tirar "Use of English", filtrar métodos por módulo) e mostrar os vídeos `selected` na aba de fontes.
 
 
 \## Ao encerrar cada sessão

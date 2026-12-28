@@ -1,7 +1,7 @@
 """Garimpo rápido de vídeos do YouTube para Reading, Listening e Writing.
 
 python Automation/youtube_turbo.py --teste     3 buscas, grava só numa CÓPIA do banco
-python Automation/youtube_turbo.py --completo  9 buscas, grava no banco (faz cópia antes)
+python Automation/youtube_turbo.py --completo  11 buscas, grava no banco (faz cópia antes)
 
 A triagem lê só título, canal, descrição e visualizações. Ninguém assiste ao vídeo.
 """
@@ -41,6 +41,8 @@ QUERIES = [
     "advanced English cohesion coherence academic writing lecture",
     "second language acquisition retrieval practice spaced repetition research lecture",
     "how I passed C2 Proficiency study routine",
+    "Cambridge C2 CPE listening exam tips distractors",
+    "advanced English listening connected speech dictation C1 C2",
 ]
 
 FILTER_SCHEMA = obj({"approved": {"type": "array", "items": obj({
