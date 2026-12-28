@@ -172,14 +172,14 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 
 
 
-\**Biblioteca de métodos (conferido em 28/12)**
+**Biblioteca de métodos (conferido em 28/12)**
 
 - A varredura `--completo` rodou em 27/12: 312 fontes (129 `web_tavily`), 15 métodos novos, 103 trechos, todos literais; `foreign_key_check` sem erros. Custo não ficou salvo.
 - 11 métodos ativos: 5 antigos e os novos 6, 7 (Reading), 11 (Listening), 15, 16, 17 (Writing). Os outros 9 novos seguem `pending`.
 - Os antigos 1 e 3 têm categoria `vocabulary` e `use_of_english`. Falta conferir se os trechos sustentam cada método.
 - Cópia antes da ativação: `Backups/knowledge_pre_ativacao_20261228_104127.db`.
 
-## Decisões
+\## Decisões
 
 \- 27/12/2026: Writing volta ao escopo. Foco em treino antes de mais pesquisa.
 
@@ -194,6 +194,6 @@ Diagnóstico de 27/12/2026. Scripts testados numa cópia temporária, com YouTub
 Aprovar o plano de: (1) ajuste de `Interface/index.html` (tirar "Use of English", filtrar métodos por Writing, Reading e Listening) e (2) busca curada de vídeos do YouTube com Haiku, mostrada na aba de fontes. Nada disso foi editado ainda.
 
 
-## Ao encerrar cada sessão
+\## Ao encerrar cada sessão
 
 Atualize \\"Estado atual\\", \\"Decisões\\" e \\"Próximo passo\\", de forma curta, e faça um commit.
